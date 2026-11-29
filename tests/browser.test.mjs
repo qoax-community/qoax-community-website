@@ -234,10 +234,12 @@ test("primary and secondary buttons on other pages stay readable on hover and af
     server.close();
   });
 
+  // Next 16.4 names CSS-module classes "<hash>_btn", and 16.3 named them "<file>-module__<hash>__btn".
+  // Match the single underscore that both formats put before the class name.
   const buttons = [
-    { path: "/", selector: 'a[class*="__btn"]' },
-    { path: "/blog/", selector: 'a[class*="__btn"]' },
-    { path: "/schools/", selector: 'a[class*="__btn"]' },
+    { path: "/", selector: 'a[class*="_btn"]' },
+    { path: "/blog/", selector: 'a[class*="_btn"]' },
+    { path: "/schools/", selector: 'a[class*="_btn"]' },
   ];
   for (const viewport of [{ width: 390, height: 844, touch: true }, { width: 1440, height: 900, touch: false }]) {
     const context = await browser.newContext({ viewport, hasTouch: viewport.touch, isMobile: viewport.touch });
@@ -295,7 +297,7 @@ test("every page fits a 390px phone without widening or scrolling sideways", asy
     assert.equal(inner, 390, `${route}: lays out at the phone width, not ${inner}px`);
     assert.ok(scroll <= 390, `${route}: no sideways scroll (${scroll}px wide)`);
     // The registration notice reads as one paragraph, with the address inline.
-    for (const notice of await page.locator('[class*="__notice"]').all()) {
+    for (const notice of await page.locator('[class*="_notice"]').all()) {
       const lines = await notice.evaluate((el) => [...el.childNodes].length > 1 && getComputedStyle(el).display);
       assert.notEqual(lines, "flex", `${route}: the notice is a paragraph, not a row of columns`);
     }
