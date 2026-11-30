@@ -8,6 +8,7 @@ import { PhotoStagger, type StaggerPhoto } from "./photo-stagger";
 import { schoolPartners } from "./schools-data";
 import { siteAsset } from "./site-path";
 import { StreamsSection } from "./streams-section";
+import { PartnersSection } from "./partners-section";
 import { STREAM_PLAYLIST_URL } from "./streams-data";
 import ed from "./editorial.module.css";
 
@@ -148,6 +149,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <PartnersSection />
 
       <Cta />
     </Shell>
