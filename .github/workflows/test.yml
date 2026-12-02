@@ -36,8 +36,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Chromium for the browser test
-        run: npx playwright-core install --with-deps chromium-headless-shell
+      - name: Install Chromium and Firefox for browser tests
+        run: npx playwright-core install --with-deps chromium-headless-shell firefox
 
       - name: Lint
         run: npm run lint

@@ -40,6 +40,11 @@ export default function WorkPage() {
       <PageHead
         title="Our work"
         copy="The complete index of our non-profit work: school partnerships, student programmes, art, culture, and projects for public-interest organisations. Newest and most active first."
+        links={[
+          { href: "#work-01", label: "Students and events" },
+          { href: "#work-02", label: "Civic and cultural work" },
+          { href: "#work-03", label: "School partnerships" },
+        ]}
       />
 
       {groups.map((group) => {
@@ -47,9 +52,9 @@ export default function WorkPage() {
         if (entries.length === 0) return null;
         const id = `work-${group.number}`;
         return (
-          <section className={ed.sec} aria-labelledby={id} key={group.number}>
+          <section className={ed.sec} aria-labelledby={`${id}-title`} id={id} key={group.number}>
             <div className={ed.wrap}>
-              <SecHead id={id} title={group.title} copy={group.copy} />
+              <SecHead id={`${id}-title`} title={group.title} copy={group.copy} />
               <div className={ed.rows}>{entries.map((entry) => <RecordRow entry={entry} key={entry.slug} />)}</div>
               <p className={`${ed.mono} ${ed.rowsFooter}`}>{`${entries.length} ${entries.length === 1 ? "record" : "records"}`}</p>
             </div>

@@ -1,0 +1,33 @@
+.dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100svh - 32px); margin: auto; padding: 28px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 80px rgb(0 0 0 / 18%); }
+.dialog::backdrop { background: rgb(28 28 26 / 45%); }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.heading h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.025em; }
+.close { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #8a8983; border-radius: 6px; background: transparent; color: var(--ink); line-height: 0; cursor: pointer; }
+.close svg { display: block; }
+.close:hover { background: var(--bg-soft); }
+.description { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+.form { display: grid; gap: 20px; margin-top: 24px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
+.form input, .form textarea { min-width: 0; width: 100%; min-height: 44px; padding: 11px 12px; border: 1px solid #8a8983; border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; font-weight: 400; }
+.form textarea { resize: vertical; }
+.hint { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.draft { justify-self: start; cursor: pointer; }
+.direct { display: grid; gap: 4px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line-strong); font-size: 14px; color: var(--ink-2); }
+.direct a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.call { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; }
+.call a { font-weight: 600; }
+.callHint { color: var(--muted); }
+.email { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; margin-top: 8px; }
+.fallback { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.fallback p { color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.fallback textarea { font-size: 14px; }
+.copy { justify-self: start; min-height: 44px; padding: 10px 16px; border: 1px solid #8a8983; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.copy:hover { background: var(--bg-soft); }
+.dialog :is(input, textarea, button, a):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.form :is(input, textarea):focus-visible { border-color: var(--ink); }
+@media (max-width: 480px) {
+  .dialog { padding: 20px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .draft { width: 100%; }
+}

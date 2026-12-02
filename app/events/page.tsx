@@ -27,9 +27,16 @@ export default function EventsPage() {
     <Shell>
       <PageHead
         title="Events"
+        copy="Hackathons, game jams and tournaments with schools and universities. Find your next event or revisit what we’ve made together."
+        links={[
+          { href: "#confirmed", label: "Confirmed dates" },
+          ...(undated.length ? [{ href: "#preparation", label: "In preparation" }] : []),
+          { href: "#programmes", label: "Programmes" },
+          ...(past.length ? [{ href: "#past", label: "Past events" }] : []),
+        ]}
       />
 
-      <section className={ed.sec} aria-labelledby="dated-title">
+      <section className={ed.sec} aria-labelledby="dated-title" id="confirmed">
         <div className={ed.wrap}>
           <SecHead id="dated-title" title="Confirmed dates" />
           {dated.length > 0 ? (
@@ -41,7 +48,7 @@ export default function EventsPage() {
       </section>
 
       {undated.length > 0 && (
-        <section className={ed.sec} aria-labelledby="undated-title">
+        <section className={ed.sec} aria-labelledby="undated-title" id="preparation">
           <div className={ed.wrap}>
             <SecHead
               id="undated-title"
@@ -53,7 +60,7 @@ export default function EventsPage() {
         </section>
       )}
 
-      <section className={ed.sec} aria-labelledby="programmes-title">
+      <section className={ed.sec} aria-labelledby="programmes-title" id="programmes">
         <div className={ed.wrap}>
           <SecHead
             id="programmes-title"
@@ -65,7 +72,7 @@ export default function EventsPage() {
       </section>
 
       {past.length > 0 && (
-        <section className={ed.sec} aria-labelledby="past-title">
+        <section className={ed.sec} aria-labelledby="past-title" id="past">
           <div className={ed.wrap}>
             <SecHead id="past-title" title="Past events" />
             <div className={ed.rows}>{past.map((entry) => <RecordRow entry={entry} key={entry.slug} />)}</div>

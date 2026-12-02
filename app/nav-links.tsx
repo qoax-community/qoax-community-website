@@ -20,13 +20,13 @@ function isActive(pathname: string, href: string) {
   return path === href || path.startsWith(`${href}/`);
 }
 
-export function NavLinks({ className, plain = false }: { className?: string; plain?: boolean }) {
+export function NavLinks({ className, plain = false, activeSection }: { className?: string; plain?: boolean; activeSection?: "/events" | "/work" }) {
   const pathname = usePathname() ?? "/";
   return (
     <>
       {primaryNavigation.map(([label, href]) => (
         <Link
-          aria-current={isActive(pathname, href) ? "page" : undefined}
+          aria-current={isActive(activeSection ?? pathname, href) ? "page" : undefined}
           className={plain ? undefined : className ?? styles.navLink}
           href={href}
           key={href}

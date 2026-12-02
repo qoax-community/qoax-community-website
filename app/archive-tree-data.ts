@@ -24,6 +24,8 @@ export type GalleryImage = {
   src: string;
   alt: string;
   caption?: string;
+  /** Source ratio when it differs from the gallery's usual 3:2 photographs. */
+  aspectRatio?: string;
 };
 
 export type Achievement = {
@@ -45,6 +47,9 @@ export type Achievement = {
   kind: AchievementKind;
   priority: 1 | 2 | 3 | 4 | 5;
   image?: string;
+  imageAlt?: string;
+  /** Reserve the source composition instead of forcing every visual into 4:3. */
+  imageAspectRatio?: string;
   imageCredit?: string;
   /** Gallery caption when the hero credit does not cover every gallery photo */
   galleryCredit?: string;
@@ -118,6 +123,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         portfolio: true,
         href: "https://atanasoff48.com/",
         image: "/events/atanasoff48-2026/atanasoff48-199.jpg",
+        imageAspectRatio: "1205 / 800",
         imageCredit: "Photo: SPGE John Atanasoff",
         partner: "SPGE John Atanasoff Student Council",
         partnerLabel: "Organized by",
@@ -157,6 +163,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         signal: "Completed",
         mark: "SG",
         image: "/events/sofia-game-jam-2026/sgj-teams.jpg",
+        imageAspectRatio: "1600 / 1066",
         stream: "https://www.youtube.com/watch?v=jpjpQi7ADZI",
         imageCredit: "Photo: Radislav Gachevski",
         location: "Sofia Summit Center, Sofia",
@@ -177,7 +184,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         id: "nasa-space-apps-2026",
         title: "NASA Space Apps Challenge Sofia",
         subtitle: "The world’s largest hackathon came to Sofia",
-        summary: "Two days, 14 to 15 November 2026, where teams used open NASA and partner-agency data to solve real challenges on Earth and in space. Part of a global event with 450+ locations.",
+        summary: "Two days, 14 to 15 November 2026, where teams used open NASA and partner-agency data to solve real challenges on Earth and in space. Part of a global event with 450+ locations. Qoax provided the livestream.",
         year: "14-15 Nov 2026",
         startsAt: "2026-11-14T09:00:00+02:00",
         calendar: ["14-15", "Nov"],
@@ -187,6 +194,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         signal: "Completed",
         mark: "SA",
         image: "/events/nasa-space-apps-2026/nasa-team.jpg",
+        imageAspectRatio: "1600 / 1066",
         stream: "https://www.youtube.com/watch?v=tKL2WClouPE",
         imageCredit: "Photo: Emilia Tomova",
         galleryCredit: "Day 2 photos by Emilia Tomova",
@@ -290,6 +298,8 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         signal: "Announced",
         mark: "GG",
         image: "/events/fmi-tournament.svg",
+        imageAspectRatio: "4 / 3",
+        imageAlt: "Tournament bracket illustration for CS2 and League of Legends with SUGAMING",
         partner: "SUGAMING",
         location: "FMI, Sofia University, Sofia",
         facts: [["Games", "CS2 and LoL"], ["Qualifiers", "27-28 Feb, online"], ["Finals", "6-7 Mar, live"]],
@@ -350,7 +360,9 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         signal: "Completed",
         mark: "GJ",
         portfolio: true,
-        image: "/journal/sugaming-jam-2026-presentation.jpg",
+        image: "/events/sugaming-jam-2026/gamejam-394.jpg",
+        imageAspectRatio: "1600 / 1067",
+        imageAlt: "Two hosts speak into microphones beside a participant demonstrating a game",
         partner: "SUGAMING club",
         partnerLabel: "Organized by",
         location: "FMI, Sofia University, Sofia",
@@ -368,7 +380,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         ],
         gallery: [
           { src: "/events/sugaming-jam-2026/gamejam-594.jpg", alt: "A participant in headphones works on a game at a laptop with a second laptop beside it" },
-          { src: "/journal/sugaming-jam-2026-board.jpg", alt: "A participant writes a team to-do list on a whiteboard during the jam" },
+          { src: "/journal/sugaming-jam-2026-board.jpg", alt: "A participant writes a team to-do list on a whiteboard during the jam", aspectRatio: "1200 / 630" },
           { src: "/events/sugaming-jam-2026/gamejam-684.jpg", alt: "Trays of food laid out for participants" },
           { src: "/events/sugaming-jam-2026/gamejam-34.jpg", alt: "A participant in sunglasses throws rock-on hand signs" },
           { src: "/events/sugaming-jam-2026/gamejam-864.jpg", alt: "Four team members smile and hold Best Game trophies", caption: "Best Game award winners." },
@@ -405,6 +417,8 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         kind: "culture",
         priority: 5,
         image: "/projects/venus-labyrinth.webp",
+        imageAspectRatio: "1 / 1",
+        imageAlt: "A red-lit theatre control board with miniature figures, wires and lights",
         portfolio: true,
         signal: "Art partnership",
         partner: "Sensory Theatre Sofia",
@@ -421,6 +435,8 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         kind: "ngo",
         priority: 4,
         image: "/projects/nsicc.png",
+        imageAspectRatio: "2847 / 1524",
+        imageAlt: "The InfoCareerCenter website homepage with its introduction and service links",
         portfolio: true,
         signal: "NGO",
         partner: "National Student Information and Career Center",
@@ -431,7 +447,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         title: "TUES",
         metaTitle: "Qoax Community and TUES",
         subtitle: "Technology-school partnership",
-        summary: "A continuing relationship with one of Bulgaria’s strongest student technology communities.",
+        summary: "We work with Technology School Electronic Systems on student events and practical learning opportunities.",
         year: "Active",
         state: "growing",
         kind: "school",

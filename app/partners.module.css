@@ -1,0 +1,39 @@
+.section { background: var(--bg-soft); overflow: hidden; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.heading h2 { font-size: clamp(26px, 2.5vw, 36px); line-height: 1.15; letter-spacing: -.025em; }
+.pause { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.pause:focus-visible { position: static; flex: 0 0 auto; width: auto; height: 44px; padding: 10px 12px; overflow: visible; clip-path: none; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--bg-soft); color: var(--ink); font: inherit; font-size: 13px; outline: 2px solid var(--ink); outline-offset: 3px; }
+.marquee { overflow: hidden; padding-block: 12px; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); mix-blend-mode: multiply; }
+.track { display: flex; width: max-content; animation: drift 72s linear infinite; }
+.logos { display: flex; flex: 0 0 auto; align-items: center; gap: 72px; padding-inline: 36px; margin: 0; list-style: none; }
+.logos li { flex: 0 0 168px; }
+.brand { position: relative; display: grid; place-items: center; width: 168px; height: 88px; }
+.logo { display: block; width: auto; height: auto; max-width: 156px; max-height: 64px; object-fit: contain; filter: grayscale(1); opacity: .6; mix-blend-mode: multiply; }
+/* White transparent marks become grey; the dark square asset is inverted so its background blends into the strip. */
+.whiteLogo { filter: brightness(0); opacity: .48; }
+.invertedLogo { filter: grayscale(1) invert(1) brightness(.6) contrast(5); }
+.brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.section[data-paused="true"] .track { animation-play-state: paused; }
+@media (hover: hover) {
+  .marquee:hover .track { animation-play-state: paused; }
+}
+/* Keyboard navigation gets a stable, scrollable list with no moving targets. */
+.marquee:focus-within { overflow-x: auto; mask-image: none; }
+.marquee:focus-within .track { animation: none; }
+.marquee:focus-within .logos[aria-hidden="true"] { display: none; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes drift { to { transform: translateX(-50%); } }
+@media (max-width: 660px) {
+  .heading { margin-bottom: 24px; }
+  .logos { gap: 40px; padding-inline: 20px; }
+  .logos li { flex-basis: 144px; }
+  .brand { width: 144px; height: 80px; }
+  .logo { max-width: 136px; max-height: 58px; }
+  .track { animation-duration: 60s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause { display: none; }
+  .marquee { overflow-x: auto; mask-image: none; }
+  .track { animation: none; }
+  .logos[aria-hidden="true"] { display: none; }
+}

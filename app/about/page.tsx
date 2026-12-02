@@ -3,9 +3,10 @@ import { pageMetadata } from "../seo";
 import Link from "next/link";
 import { CONTACT_EMAIL, GITHUB_URL } from "../components";
 import { getArchiveEntry } from "../archive-data";
-import { Btn, Cta, PageHead, SecHead, Shell } from "../editorial";
+import { Shell } from "../editorial";
 import { legalEntity, missionStatement, registeredObjectives } from "../legal-data";
 import ed from "../editorial.module.css";
+import doc from "./document.module.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://qo.ax";
 
@@ -89,44 +90,29 @@ export default function AboutPage() {
 
   return (
     <Shell>
-      <PageHead
-        crumbs={
+      <article className={doc.document}>
+      <header className={doc.header}>
           <nav className={ed.crumbs} aria-label="Breadcrumb">
             <Link href="/">Home</Link><span aria-hidden="true">/</span>
             <span aria-current="page">About</span>
           </nav>
-        }
-        title="About Qoax"
-        copy="Qoax Community connects technology, education, culture, and civic initiative in Sofia, Bulgaria. We learn by building, and we grow by sharing what we know."
-      />
+        <h1>About Qoax</h1>
+        <p className={doc.lead}>Qoax Community connects technology, education, culture, and civic initiative in Sofia, Bulgaria. We learn by building, and we grow by sharing what we know.</p>
+      </header>
 
-      <section className={ed.secTight} aria-label="Qoax Community at a glance">
-        <div className={ed.wrap}>
-          <dl className={ed.glance}>
-            <div><dt>What</dt><dd>Independent non-profit technology community</dd></div>
-            <div><dt>Where</dt><dd>Sofia, Bulgaria</dd></div>
-            <div><dt>Registered</dt><dd>{legalEntity.registrationDate}</dd></div>
-            <div><dt>UIC (ЕИК)</dt><dd>{legalEntity.uic}</dd></div>
-            <div><dt>Contact</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <nav className={ed.jump} aria-label="On this page">
-        <div className={`${ed.wrap} ${ed.jumpInner}`}>
+      <nav className={doc.contents} aria-label="On this page">
           <h2>On this page</h2>
           <ol>
             {jumpLinks.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
           </ol>
-        </div>
       </nav>
 
-      <section className={ed.sec} aria-labelledby="mission-title" id="mission">
-        <div className={`${ed.wrap} ${ed.split}`}>
-          <div className={ed.splitAside}>
+      <section className={doc.section} aria-labelledby="mission-title" id="mission">
+        <div>
+          <div>
             <h2 id="mission-title">Our mission</h2>
           </div>
-          <div className={ed.prose}>
+          <div className={doc.prose}>
             <p>
               <strong>Qoax Community is a non-profit association in Sofia, Bulgaria.</strong> {missionStatement}
             </p>
@@ -148,12 +134,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={ed.sec} aria-labelledby="what-is-qoax-title" id="what-is-qoax">
-        <div className={`${ed.wrap} ${ed.split}`}>
-          <div className={ed.splitAside}>
+      <section className={doc.section} aria-labelledby="what-is-qoax-title" id="what-is-qoax">
+        <div>
+          <div>
             <h2 id="what-is-qoax-title">What is Qoax Community?</h2>
           </div>
-          <div className={ed.prose}>
+          <div className={doc.prose}>
             <p>
               <strong>Qoax Community</strong> is an independent non-profit technology community based in Sofia,
               Bulgaria. We are engineers, teachers, and students who believe that good technology should be measured
@@ -174,12 +160,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={ed.sec} aria-labelledby="how-we-work-title" id="how-we-work">
-        <div className={ed.wrap}>
-          <SecHead id="how-we-work-title" title="How we work" />
-          <ul className={ed.cols4}>
+      <section className={doc.section} aria-labelledby="how-we-work-title" id="how-we-work">
+        <div>
+          <h2 id="how-we-work-title">How we work</h2>
+          <ul className={doc.principles}>
             {principles.map(([title, copy]) => (
-              <li className={ed.cell} key={title}>
+              <li key={title}>
                 <h3>{title}</h3>
                 <p>{copy}</p>
               </li>
@@ -188,14 +174,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={ed.sec} aria-labelledby="timeline-title" id="timeline">
-        <div className={`${ed.wrap} ${ed.split}`}>
-          <div className={ed.splitAside}>
+      <section className={doc.section} aria-labelledby="timeline-title" id="timeline">
+        <div>
+          <div>
             <h2 id="timeline-title">2026 to 2027</h2>
           </div>
-          <dl className={ed.timeline}>
+          <dl className={doc.timeline}>
             {timeline.map((item) => (
-              <div className={ed.timelineRow} key={item.title}>
+              <div key={item.title}>
                 <dt>{item.date}</dt>
                 <dd>
                   <strong>
@@ -215,40 +201,35 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={ed.sec} aria-labelledby="organisation-title" id="organisation">
-        <div className={`${ed.wrap} ${ed.split}`}>
-          <div className={ed.splitAside}>
+      <section className={doc.section} aria-labelledby="organisation-title" id="organisation">
+        <div className={doc.prose}>
+          <div>
             <h2 id="organisation-title">The organisation</h2>
-            <p style={{ marginTop: 16, color: "var(--ink-2)" }}>
+            <p>
               Qoax Community operates as a Bulgarian non-profit association. There is no commercial portfolio, no
               paid catalogue, and no advertising on this site: everything here is public work. Under its statute, the
               association does not distribute profit and uses all of its income and property only to achieve its
               objectives.
             </p>
-            <p style={{ marginTop: 16 }}>
-              <Btn href={`${GITHUB_URL}/qoax-community-website`} variant="ghost" small>Source code of this website</Btn>
+            <p>
+              <a href={`${GITHUB_URL}/qoax-community-website`} rel="noreferrer" target="_blank">Source code of this website ↗</a>
             </p>
           </div>
-          <dl className={ed.kv}>
-            <div className={ed.kvRow}><dt>Registered name</dt><dd lang="bg">{legalEntity.nameBg}</dd></div>
-            <div className={ed.kvRow}><dt>English name</dt><dd>{legalEntity.nameEn}</dd></div>
-            <div className={ed.kvRow}><dt>UIC (ЕИК)</dt><dd>{legalEntity.uic}</dd></div>
-            <div className={ed.kvRow}><dt>Registered</dt><dd>{legalEntity.registrationDate}</dd></div>
-            <div className={ed.kvRow}><dt>Legal form</dt><dd>Association (<span lang="bg">сдружение</span>)</dd></div>
-            <div className={ed.kvRow}><dt>Public-benefit status</dt><dd>Designated to carry out public-benefit activity (<span lang="bg">общественополезна дейност</span>)</dd></div>
-            <div className={ed.kvRow}><dt>Address</dt><dd>{legalEntity.addressEn}</dd></div>
-            <div className={ed.kvRow}><dt>Contact</dt><dd><a href={`mailto:${legalEntity.contactEmail}`}>{legalEntity.contactEmail}</a></dd></div>
-            <div className={ed.kvRow}><dt>Public register</dt><dd><a href={legalEntity.registryUrl} rel="noreferrer" target="_blank">View the register entry ↗</a></dd></div>
-          </dl>
+          <p><strong>Registered name.</strong> <span lang="bg">{legalEntity.nameBg}</span>, known in English as {legalEntity.nameEn}.</p>
+          <p><strong>Registration.</strong> Registered on {legalEntity.registrationDate} as an association (<span lang="bg">сдружение</span>) with UIC (ЕИК) {legalEntity.uic}.</p>
+          <p><strong>Public-benefit status.</strong> Designated to carry out public-benefit activity (<span lang="bg">общественополезна дейност</span>).</p>
+          <p><strong>Registered address.</strong> {legalEntity.addressEn}.</p>
+          <p><strong>Contact.</strong> <a href={`mailto:${legalEntity.contactEmail}`}>{legalEntity.contactEmail}</a>.</p>
+          <p>The <a href={legalEntity.registryUrl} rel="noreferrer" target="_blank">public register entry ↗</a> is the official source for these details.</p>
         </div>
       </section>
 
-      <section className={ed.sec} aria-labelledby="reports-title" id="reports">
-        <div className={`${ed.wrap} ${ed.split}`}>
-          <div className={ed.splitAside}>
+      <section className={doc.section} aria-labelledby="reports-title" id="reports">
+        <div>
+          <div>
             <h2 id="reports-title">Public benefit and financial reports</h2>
           </div>
-          <div className={ed.prose}>
+          <div className={doc.prose}>
             <p>
               The association’s register entry designates it to carry out public-benefit activity
               (<span lang="bg">общественополезна дейност</span>). Bulgarian law and the association’s statute require
@@ -264,11 +245,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Cta
-        title="Have a public-interest project that needs practical technology support?"
-        copy="Write to us with what you are trying to do. We reply to every message."
-        secondary={<Btn href="/work" variant="ghost">See our work</Btn>}
-      />
+      <section className={`${doc.section} ${doc.prose}`} aria-labelledby="contact-title">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Have a public-interest project that needs practical technology support? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with what you are trying to do, or <Link href="/work">see our work</Link>.</p>
+      </section>
+      </article>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />

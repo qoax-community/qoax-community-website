@@ -46,7 +46,7 @@ export function JournalSearch({ items, children }: { items: SearchItem[]; childr
     <>
       <div className={ed.wrap}>
         <form className={ed.search} role="search" onSubmit={(event) => event.preventDefault()}>
-          <label className={ed.srOnly} htmlFor={inputId}>Search the journal</label>
+          <label className={ed.searchLabel} htmlFor={inputId}>Search the journal</label>
           <input
             autoComplete="off"
             className={ed.searchInput}

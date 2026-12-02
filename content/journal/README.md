@@ -19,3 +19,5 @@ appears on the journal index, the home page, the RSS feed, and the sitemap.
 | `image` | cover shown when the link is shared (Discord, Viber, LinkedIn): a `.jpg`, `.png`, or `.webp` under `public/`, for example `/journal/atanasoff48-2026.jpg`. Ideal size 1200×630. Without it the post uses the image of its `record`, then the site card. |
 
 Files starting with `_` and this README are ignored by the build.
+
+Keep unpublished articles as `_DRAFT-<slug>.md`, without a `published` date. They are excluded from article routes, lists, search, RSS and the sitemap. Removing the prefix and assigning a publication date is a separate editorial action; a prepared draft does not authorise publishing it.

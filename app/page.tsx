@@ -1,14 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { archiveEntries, getArchiveEntry } from "./archive-data";
 import { upcomingEvents } from "./archive-tree-data";
 import { sortedPosts } from "./blog-data";
-import { Btn, Cta, PostCard, RecordRow, SecHead, Shell } from "./editorial";
+import { Btn, PostCard, RecordRow, SecHead, Shell } from "./editorial";
 import { PhotoStagger, type StaggerPhoto } from "./photo-stagger";
-import { schoolPartners } from "./schools-data";
-import { siteAsset } from "./site-path";
 import { StreamsSection } from "./streams-section";
-import { STREAM_PLAYLIST_URL } from "./streams-data";
+import { HomeIntro } from "./home-intro";
+import { PartnersSection } from "./partners-section";
+import { CommunityContact, SchoolNetwork } from "./community-section";
 import ed from "./editorial.module.css";
 
 export default function Home() {
@@ -25,7 +24,7 @@ export default function Home() {
     [spaceApps, "nasa-winners"],
     [hackathon, "atanasoff48-199"],
     [gameJam, "gamejam-594"],
-    [sofiaJam, "sgj-playtest"],
+    [sofiaJam, "sgj-host"],
     [spaceApps, "nasa-team"],
     [hackathon, "atanasoff48-203"],
     [sofiaJam, "sgj-arcade"],
@@ -34,24 +33,7 @@ export default function Home() {
 
   return (
     <Shell>
-      {/* Hero */}
-      <section className={ed.hero}>
-        <div className={`${ed.wrap} ${ed.heroGrid}`}>
-          <div>
-            <h1>Hackathons, game jams and mentoring for students in Sofia</h1>
-            <p className={ed.heroLede}>
-              Qoax is a non-profit registered in Sofia. We run hackathons, game jams and tournaments with schools
-              and universities, mentor students through an internship programme, and build software for civic and
-              cultural organisations.
-            </p>
-            <div className={ed.heroActions}>
-              <Btn href="/about" variant="ghost">About Qoax</Btn>
-              <Btn href="/events">See upcoming events</Btn>
-              <Btn href={STREAM_PLAYLIST_URL} variant="ghost">YouTube streams</Btn>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeIntro />
 
       {/* 01 Upcoming */}
       <section className={ed.sec} aria-labelledby="upcoming-title" id="upcoming">
@@ -59,10 +41,11 @@ export default function Home() {
           <SecHead
             id="upcoming-title"
             title="Upcoming events"
+            compact
             action={<Btn href="/events" variant="ghost" small>All events</Btn>}
           />
           <div className={ed.rows}>
-            {upcoming.slice(0, 4).map((entry) => <RecordRow entry={entry} key={entry.slug} />)}
+            {upcoming.slice(0, 4).map((entry) => <RecordRow entry={entry} compact key={entry.slug} />)}
           </div>
         </div>
       </section>
@@ -109,47 +92,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 03 Schools */}
-      <section className={ed.sec} aria-labelledby="schools-title" id="schools">
-        <div className={ed.wrap}>
-          <SecHead
-            id="schools-title"
-            title="Schools we’ve worked with"
-            copy="Technology schools whose students took part in the 2026 internship programme or whose councils run events with us."
-            action={<Btn href="/schools" variant="ghost" small>About the network</Btn>}
-          />
-          <ul className={ed.schools}>
-            {schoolPartners.map((school) => {
-              const inner = (
-                <>
-                  <div className={ed.schoolLogo}>
-                    <Image
-                      alt={`${school.name} logo`}
-                      height={56}
-                      sizes="(max-width: 720px) 40vw, 180px"
-                      src={siteAsset(school.logo)}
-                      width={"wide" in school && school.wide ? 180 : 120}
-                    />
-                  </div>
-                  <span className={ed.schoolName}>{school.name}</span>
-                  <span className={ed.schoolNote}>{school.note}</span>
-                </>
-              );
-              return (
-                <li key={school.name}>
-                  {"href" in school && school.href ? (
-                    <Link className={ed.school} href={school.href}>{inner}</Link>
-                  ) : (
-                    <div className={ed.school}>{inner}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+      <SchoolNetwork />
 
-      <Cta />
+      <PartnersSection />
+
+      <CommunityContact />
     </Shell>
   );
 }

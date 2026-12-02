@@ -10,6 +10,7 @@ It documents:
   repeat event names or dates elsewhere in code or docs
 - partnerships with TUES, SPGE John Atanasoff, Popov School, and telecommunications schools in Bulgaria
 - Venus Labyrinth and InfoCareerCenter
+- the partner and client logo directory requested for the homepage; sources and relationship labels are recorded in `docs/partners.md`
 - the public legal documents (Privacy, Terms, GDPR) for the qo.ax domain
 
 There is no database, API, server application, Academy catalogue, or commercial portfolio in this repository.

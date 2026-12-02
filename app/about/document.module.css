@@ -1,0 +1,30 @@
+.document { width: min(760px, calc(100% - 2 * var(--gutter))); margin-inline: auto; padding: 48px 0 80px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.75; color: var(--ink-2); }
+.document h1, .document h2, .document h3 { font-family: inherit; color: var(--ink); letter-spacing: -.025em; text-wrap: pretty; }
+.header h1 { margin-top: 40px; font-size: clamp(38px, 5vw, 52px); line-height: 1.12; }
+.lead { margin-top: 24px; font-size: 21px; line-height: 1.65; }
+.contents { margin-top: 40px; font-family: var(--font-sans), sans-serif; font-size: 15px; line-height: 1.6; }
+.contents h2 { font-family: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.contents ol { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; }
+.contents a { display: inline-flex; align-items: center; min-height: 44px; }
+.section { margin-top: 48px; }
+.section h2 { margin-bottom: 20px; font-size: 29px; line-height: 1.25; }
+.section h3 { margin: 28px 0 10px; font-size: 22px; line-height: 1.35; }
+.prose p + p { margin-top: 1em; }
+.prose > div + p { margin-top: 1em; }
+.prose ol { margin: 20px 0 20px 1.5em; padding-left: 4px; list-style: decimal; }
+.prose li + li { margin-top: 12px; }
+.document p a, .timeline a, .contents a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.document a:hover { text-decoration-color: currentColor; }
+.principles li + li { margin-top: 24px; }
+.principles h3 { margin: 0 0 6px; }
+.timeline > div + div { margin-top: 28px; }
+.timeline dt { margin-bottom: 4px; font-family: var(--font-sans), sans-serif; font-size: 14px; color: var(--muted); }
+.timeline strong { display: block; font-size: 20px; color: var(--ink); }
+.timeline p { margin-top: 4px; }
+@media (max-width: 660px) {
+  .document { padding-block: 28px 56px; font-size: 17px; line-height: 1.7; }
+  .header h1 { margin-top: 28px; }
+  .lead { font-size: 19px; }
+  .section { margin-top: 36px; }
+  .section h2 { font-size: 26px; }
+}

@@ -65,6 +65,7 @@ html {
   min-width: 320px;
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  scrollbar-gutter: stable;
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
@@ -81,6 +82,31 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+/* A native dialog makes the page inert, but does not lock its scroll by itself. */
+html:has(dialog:modal),
+body:has(dialog:modal) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Both page shells share this cover for the footer reveal. The shadow moves
+   with the content edge rather than the footer underneath it. */
+main[data-footer-cover] {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  padding-bottom: 24px;
+}
+
+main[data-footer-cover]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 20px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(28, 28, 26, 0.14), rgba(28, 28, 26, 0));
 }
 
 h1, h2, h3, h4 {

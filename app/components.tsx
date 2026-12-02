@@ -109,14 +109,14 @@ export function Button({
   return <Link className={className} href={href}>{children}</Link>;
 }
 
-export function EntryVisual({ entry, priority = false, sizes }: { entry: ArchiveEntry; priority?: boolean; sizes: string }) {
+export function EntryVisual({ entry, priority = false, sizes, alt = "" }: { entry: ArchiveEntry; priority?: boolean; sizes: string; alt?: string }) {
   if (entry.image) {
-    return <Image src={entry.image} alt="" fill priority={priority} sizes={sizes} />;
+    return <Image src={entry.image} alt={alt} fill priority={priority} sizes={sizes} />;
   }
   if (entry.logo) {
     return (
       <div className={styles.visualLogo}>
-        <Image src={entry.logo} alt="" fill priority={priority} sizes={sizes} />
+        <Image src={entry.logo} alt={alt} fill priority={priority} sizes={sizes} />
       </div>
     );
   }
@@ -136,16 +136,16 @@ const footerCommunity = [
   ["Journal", "/blog"],
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ activeSection }: { activeSection?: "/events" | "/work" } = {}) {
   return (
     <header className={ed.top}>
       <div className={`${ed.wrap} ${ed.topInner}`}>
         <Link className={ed.brand} href="/" aria-label="Qoax home">
-          <Image className={ed.brandLogo} src={siteAsset("/brand/qoax-logo.svg")} alt="Qoax" width={294} height={97} priority />
+          <Image className={ed.brandLogo} src={siteAsset("/brand/qoax-logo.svg")} alt="Qoax®" width={318} height={97} priority />
         </Link>
 
         <nav className={ed.nav} aria-label="Primary navigation">
-          <NavLinks />
+          <NavLinks activeSection={activeSection} />
         </nav>
 
         <div className={ed.topRight}>
@@ -157,7 +157,7 @@ export function SiteHeader() {
               <MenuIcon size={18} /> Menu
             </summary>
             <nav className={ed.menuPanel} aria-label="Mobile navigation">
-              <NavLinks plain />
+              <NavLinks plain activeSection={activeSection} />
               <div className={ed.menuDivider} />
               <a href={`mailto:${CONTACT_EMAIL}`}>Get in touch</a>
               {legalNavigation.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
@@ -216,7 +216,7 @@ export function SiteFooter() {
 
           <div className={ed.footBottom}>
             <Link href="/" aria-label="Qoax home" className={ed.footMark}>
-              <Image src={siteAsset("/brand/qoax-logo.svg")} alt="Qoax" width={294} height={97} draggable={false} />
+              <Image src={siteAsset("/brand/qoax-logo.svg")} alt="Qoax®" width={318} height={97} draggable={false} />
             </Link>
             <p className={ed.footLegal}>
               <span>{`© ${new Date().getFullYear()} ${legalEntity.nameEn}, UIC ${legalEntity.uic}`}</span>

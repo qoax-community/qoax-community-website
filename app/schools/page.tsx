@@ -11,7 +11,7 @@ import ed from "../editorial.module.css";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Schools working with Qoax Community",
-    description: "Qoax Community partners with technology schools in Bulgaria: TUES, SPGE John Atanasoff, PGVT A. S. Popov, the Professional High School of Telecommunications, and Private School St. Sofia. Internships, hackathons, and student-council events.",
+    description: "Schools we work with through student events, internships and Qoax Academy classes, including 163rd School Chernorizets Hrabar and 8th School Vasil Levski in Sofia.",
     path: "/schools/",
   }),
 };
@@ -39,7 +39,7 @@ export default function SchoolsPage() {
     <Shell>
       <PageHead
         title="Schools we’ve worked with"
-        copy="Technology schools whose students took part in the 2026 internship programme or whose student councils run events with us."
+        copy="Schools we work with through student events, internships and Qoax Academy classes."
       />
 
       <section className={ed.secTight} aria-label="Partner schools">
@@ -64,9 +64,9 @@ export default function SchoolsPage() {
               return (
                 <li key={school.name}>
                   {"href" in school && school.href ? (
-                    <Link className={ed.school} href={school.href}>{inner}</Link>
+                    <Link className={`${ed.school}${"wide" in school && school.wide ? ` ${ed.schoolWide}` : ""}`} href={school.href}>{inner}</Link>
                   ) : (
-                    <div className={ed.school}>{inner}</div>
+                    <div className={`${ed.school}${"wide" in school && school.wide ? ` ${ed.schoolWide}` : ""}`}>{inner}</div>
                   )}
                 </li>
               );

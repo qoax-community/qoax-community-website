@@ -100,16 +100,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     : undefined;
   const actions = (isCompletedEvent ? [streamAction, liveAction, mailAction] : [liveAction, streamAction, mailAction])
     .filter((action): action is NonNullable<typeof action> => Boolean(action));
+  // When an event has a live destination, keep contact in its dedicated sidebar
+  // card. Records without another destination still lead with the contact action.
+  const heroActions = actions.length > 1 ? actions.filter((action) => action.key !== "mail") : actions;
 
   return (
     <div className={styles.page}>
-      <SiteHeader />
+      <SiteHeader activeSection={isEvent ? "/events" : "/work"} />
       <main id="main-content">
         <div className={styles.container}>
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
             <Link href="/">Home</Link><span aria-hidden="true">/</span>
-            <Link href="/work">Our work</Link><span aria-hidden="true">/</span>
-            <span>{entry.title}</span>
+            <Link href={isEvent ? "/events" : "/work"}>{isEvent ? "Events" : "Our work"}</Link><span aria-hidden="true">/</span>
+            <span aria-current="page">{entry.title}</span>
           </nav>
 
           <article>
@@ -122,7 +125,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <p className={styles.projectSubtitle}>{entry.subtitle}</p>
                 <p className={styles.projectSummary}>{entry.summary}</p>
                 <div className={styles.projectActions}>
-                  {actions.map((action, index) => (
+                  {heroActions.map((action, index) => (
                     <Button
                       external={action.external}
                       href={action.href}
@@ -136,8 +139,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
               {(entry.image || entry.logo) && (
                 <figure className={styles.projectFigure}>
-                  <div className={styles.projectVisual}>
-                    <EntryVisual entry={entry} priority sizes="(max-width: 960px) 100vw, 45vw" />
+                  <div className={styles.projectVisual} data-project-visual={entry.image ? "image" : "logo"} style={entry.imageAspectRatio ? { aspectRatio: entry.imageAspectRatio } : undefined}>
+                    <EntryVisual entry={entry} priority sizes="(max-width: 960px) 100vw, 45vw" alt={entry.image ? entry.imageAlt ?? entry.gallery?.find((image) => image.src === entry.image)?.alt ?? entry.title : `${entry.partner ?? entry.title} logo`} />
                   </div>
                   {entry.imageCredit && <figcaption className={styles.photoCredit}>{entry.imageCredit}</figcaption>}
                 </figure>
@@ -190,7 +193,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <div className={styles.gallery}>
                       {entry.gallery.map((image) => (
                         <figure key={image.src}>
-                          <div><Image src={image.src} alt={image.alt} fill sizes="(max-width: 720px) 100vw, 400px" /></div>
+                          <div style={image.aspectRatio ? { aspectRatio: image.aspectRatio } : undefined}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 720px) 100vw, 400px" /></div>
                           {image.caption && <figcaption>{image.caption}</figcaption>}
                         </figure>
                       ))}
@@ -252,7 +255,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       : "Students, teachers, and organizations connected to this work can reach the Qoax team directly."}
                   </p>
                   <div className={styles.sideCardAction}>
-                    <Button href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(entry.title)}`} variant="secondary" small>{CONTACT_EMAIL}</Button>
+                    <Button href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(entry.title)}`} variant="secondary" small>{mailAction.label}</Button>
                   </div>
                 </div>
               </aside>

@@ -31,6 +31,7 @@ export default function JournalPage() {
     <Shell>
       <PageHead
         title="Journal"
+        copy="Stories from the people behind our events and projects. What we made, what we learned and what comes next."
       />
 
       {sortedPosts.length === 0 && (

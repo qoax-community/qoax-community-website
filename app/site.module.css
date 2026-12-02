@@ -715,7 +715,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
   background: var(--bg-soft);
 }
 
-.visualLogo img { object-fit: contain; padding: clamp(22px, 14%, 40px); }
+.visualLogo img { object-fit: scale-down; padding: clamp(22px, 14%, 40px); }
 
 .visualPlaceholder {
   position: absolute;
@@ -1145,7 +1145,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
   overflow: hidden;
 }
 
-.listMedia img { object-fit: cover; }
+.listMedia > img { object-fit: cover; }
 .listMedia .visualPlaceholder span { font-size: 32px; }
 
 .listBody h3 { font-size: 21px; }
@@ -1216,6 +1216,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
   margin-top: 20px;
   font-size: clamp(36px, 5vw, 60px);
   letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 
 .projectSubtitle {
@@ -1243,7 +1244,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 
 .projectVisual {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   background: var(--bg-soft);
@@ -1251,7 +1252,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
   overflow: hidden;
 }
 
-.projectVisual img { object-fit: cover; }
+.projectVisual > img { object-fit: contain; }
 
 .projectFigure { margin: 0; min-width: 0; }
 
@@ -1264,7 +1265,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -1272,7 +1273,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
   overflow: hidden;
 }
 
-.fact { padding: 20px 22px; background: var(--surface); }
+.fact { min-width: 0; padding: 20px 22px; background: var(--surface); overflow-wrap: anywhere; }
 .fact span { color: var(--muted); font-size: 13px; font-weight: 500; }
 .fact strong { display: block; margin-top: 6px; font-size: 16px; font-weight: 600; line-height: 1.4; }
 
@@ -1348,6 +1349,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;
   gap: 14px;
   margin-top: 16px;
 }
@@ -1360,7 +1362,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 }
 
 .gallery figure > div { position: relative; aspect-ratio: 3 / 2; }
-.gallery img { object-fit: cover; }
+.gallery img { object-fit: contain; }
 .gallery figcaption { padding: 10px 14px 12px; color: var(--muted); font-size: 13px; line-height: 1.45; }
 
 .sideCard {
@@ -1423,7 +1425,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 }
 
 @media (max-width: 760px) {
-  .facts { grid-template-columns: 1fr 1fr; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .timelineList li { grid-template-columns: 1fr; gap: 4px; }
 }
 
@@ -1703,11 +1705,11 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 .eyebrow { color: var(--muted); font-weight: 600; margin-bottom: 8px; }
 .eyebrow::before { display: none; }
 .sectionHead h2, .academyHead h2, .ctaCard h2 { font-size: 22px; }
-.heroTitle, .pageTitle, .projectTitle { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.18; letter-spacing: -0.01em; }
-.legalDoc h1 { font-size: clamp(26px, 3vw, 32px); letter-spacing: -0.01em; }
+.heroTitle, .pageTitle, .projectTitle { font-size: clamp(34px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -0.03em; }
+.legalDoc h1 { font-size: clamp(34px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -0.03em; }
 .heroCardTitle { font-size: 20px; }
-.prose h2 { font-size: 20px; }
-.storySection h3, .pathCard h3 { font-size: 16px; }
+.prose h2 { font-size: 28px; }
+.storySection h3, .pathCard h3 { font-size: 21px; }
 .groupHead h2, .entityCard h2 { font-size: 18px; }
 .visualPlaceholder { color: var(--faint, #8b92a3); border: 1px solid var(--line); }
 .visualPlaceholder span { font-size: 36px; font-weight: 700; letter-spacing: -0.01em; opacity: 1; }
@@ -1720,7 +1722,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 
 .relatedCard { align-items: flex-start; }
 .relatedCard strong { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-.prose h3 { font-size: 16px; font-weight: 700; color: var(--ink); margin: 28px 0 0; }
+.prose h3 { font-size: 21px; font-weight: 600; color: var(--ink); margin: 32px 0 0; }
 .tagLive::before { display: none; }
 .projectHero:not(:has(.projectVisual)) { grid-template-columns: minmax(0, 1fr); }
 .projectHero:not(:has(.projectVisual)) .projectSummary { max-width: 62ch; }
@@ -1739,8 +1741,8 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 .projectTitle { margin-top: 10px; }
 .sideKv { margin-top: 12px; }
 .sideKv > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
-.sideKv dt { color: var(--muted); font-size: 13px; }
-.sideKv dd { color: var(--ink); font-size: 14px; }
+.sideKv dt { color: var(--muted); font-size: 14px; }
+.sideKv dd { color: var(--ink); font-size: 15px; overflow-wrap: anywhere; }
 .sideLinks a:hover { border-color: var(--line-strong); background: var(--bg-soft); }
 .sideLinks a span[aria-hidden] { color: var(--muted); }
 .relatedCard { gap: 6px; transition: border-color 140ms ease-out; }
@@ -1756,3 +1758,41 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 /* Keep at least 4 letters on each side of an automatic hyphen, so a word never breaks as "re-leased". */
 .prose p, .prose li { hyphens: auto; hyphenate-limit-chars: 8 4 4; }
 .address { hyphens: manual; white-space: nowrap; }
+
+/* Shared triad refinements: clear type hierarchy and comfortable reading. */
+.projectSummary { font-size: 17px; line-height: 1.7; }
+.projectSubtitle { font-size: 19px; line-height: 1.5; color: var(--ink-2); }
+.projectMeta { display: inline-flex; gap: 10px; align-items: center; }
+.projectMeta::before { content: ""; width: 20px; height: 3px; background: var(--brand-yellow); }
+.projectBody { grid-template-columns: minmax(0, 1fr) 300px; }
+.storySection p, .storySection li { font-size: 17px; line-height: 1.75; }
+.prose ul { list-style-type: "-  "; }
+.sideCard { padding: 24px; }
+.sideCard h3 { font-size: 20px; }
+.sideLinks a { min-height: 44px; }
+.legalTabs a { display: flex; align-items: center; min-height: 44px; }
+.legalTabs a[aria-current="page"] { border-radius: 0; }
+.legalSummary { border-left: 4px solid var(--brand-yellow); }
+.legalSection p, .legalSection li, .legalSummary li { font-size: 17px; line-height: 1.75; }
+.storySection ul { list-style: none; }
+.storySection li::before, .legalSection li::before, .legalSummary li::before { content: "-"; top: 0; left: 0; width: auto; height: auto; border-radius: 0; background: none; color: var(--ink-2); }
+.buttonSmall { min-height: 44px; }
+.button { white-space: normal; line-height: 1.35; padding-block: 12px; text-align: center; }
+.fact strong { font-size: 15px; }
+.relatedCard { padding: 24px; }
+
+@media (max-width: 960px) {
+  .projectBody { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .projectTitle { font-size: 34px; }
+  .projectHero { gap: 24px; padding-top: 20px; }
+  .projectActions { gap: 10px; margin-top: 22px; }
+  .projectActions > a { width: 100%; }
+  .breadcrumb { font-size: 13px; padding-top: 20px; }
+  .breadcrumb > span:last-of-type { display: none; }
+  .breadcrumb > span:nth-last-child(2) { display: none; }
+  .fact { padding: 16px; }
+  .sideCard { padding: 20px; }
+}

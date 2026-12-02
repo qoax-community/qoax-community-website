@@ -23,6 +23,15 @@ test("exports the Qoax Community home and index", async () => {
   assert.match(home, /SPGE John Atanasoff logo/);
   assert.match(home, /PGVT A\. S\. Popov logo/);
   assert.match(home, /Professional High School of Telecommunications logo/);
+  assert.ok(home.indexOf("Private School St. Sofia logo") < home.indexOf("Technology School Electronic Systems logo") && home.indexOf("Technology School Electronic Systems logo") < home.indexOf("SPGE John Atanasoff logo"), "school order stays unchanged after the university entries");
+  assert.match(home, /Joint student events/);
+  assert.match(home, /partners\/sugaming\.png/);
+  assert.match(home, /partners\/fmi\.png/);
+  const schoolSection = home.slice(home.indexOf('id="schools"'), home.indexOf('id="partners"'));
+  const partnerSection = home.slice(home.indexOf('id="partners"'), home.indexOf('id="community-contact"'));
+  assert.match(schoolSection, /FMI, Sofia University logo/);
+  assert.match(schoolSection, /University faculty and student events/);
+  assert.doesNotMatch(partnerSection, /partners\/fmi\.png/);
   assert.doesNotMatch(home, /\d{2}\.\d+° [NE]/);
   assert.doesNotMatch(home, /42\.6977° N/);
   assert.doesNotMatch(home, /23\.3219° E/);
@@ -95,10 +104,15 @@ test("exports the journal with its first Markdown posts", async () => {
   const notFound = await readFile(new URL("../out/404.html", import.meta.url), "utf8");
   assert.match(notFound, /name="robots" content="noindex, follow"/);
 
-  // A separate company sells the qoax.academy courses. Google for Nonprofits treats links from qo.ax to a paid
-  // course site as undisclosed commercial activity, so qo.ax must not link to the Academy or mention it until the
-  // association officially runs the Academy.
-  for (const html of [home, journal, schools]) assert.doesNotMatch(html, /Academy|Академия|qoax\.academy/);
+  // The school network now includes the two Academy teaching locations at the user's request.
+  // This is a relationship description, without adding a commercial course catalogue or links.
+  assert.doesNotMatch(journal, /Academy|Академия|qoax\.academy/);
+  for (const html of [home, schools]) {
+    assert.match(html, /163rd School Chernorizets Hrabar logo/);
+    assert.match(html, /8th School Vasil Levski logo/);
+    assert.match(html, /Qoax Academy classes/);
+    assert.doesNotMatch(html, /href="https:\/\/qoax\.academy/);
+  }
   assert.doesNotMatch(home, /"subOrganization"/);
   assert.match(schools, /Schools we/);
   assert.match(schools, /SPGE John Atanasoff logo/);
@@ -122,6 +136,32 @@ test("parses the journal template so new posts can be written in Markdown", asyn
   assert.ok(!blocks.some((block) => block.type === "bg"), "the template has no partial Bulgarian block");
   assert.ok(blocks.some((block) => block.type === "list"), "expects a bullet list");
   assert.ok(blocks.some((block) => block.type === "quote"), "expects a quote");
+});
+
+test("the prepared ballet article stays unpublished and out of exported discovery surfaces", async () => {
+  const { parseJournalMarkdown } = await import("../app/journal-markdown.ts");
+  const source = await readFile(new URL("../content/journal/_DRAFT-first-ballet-production.md", import.meta.url), "utf8");
+  const { frontmatter, sections } = parseJournalMarkdown(source);
+  assert.equal(frontmatter.published, undefined, "the draft has no fabricated publication date");
+  assert.ok(sections.length >= 3, "the draft contains a written article");
+  for (const file of ["index.html", "blog/index.html", "blog/feed.xml", "sitemap.xml"]) {
+    const html = await readFile(new URL(`../out/${file}`, import.meta.url), "utf8");
+    assert.ok(!html.includes(frontmatter.title), `${file}: no unreleased ballet article is listed`);
+    assert.doesNotMatch(html, /first-ballet-production|first-ballet-production-notes/);
+  }
+  const routes = await readdir(new URL("../out/blog/", import.meta.url));
+  assert.ok(routes.every((name) => !/ballet|draft/i.test(name)), "no public draft URL is generated");
+});
+
+test("the Technical University entry remains a hidden education draft", async () => {
+  const { schoolPartnerDrafts } = await import("../app/schools-data.ts");
+  assert.ok(schoolPartnerDrafts.some((entry) => entry.short === "TU" && entry.hidden));
+  for (const route of ["/", "/schools/"]) {
+    const html = await render(route);
+    assert.doesNotMatch(html, /Technical University|schoolPartnerDrafts/);
+    assert.match(html, /FMI, Sofia University logo/);
+    assert.ok(html.indexOf("FMI, Sofia University logo") < html.indexOf("Private School St. Sofia logo"), "universities precede the schools");
+  }
 });
 
 test("publishes the FAQ and the About page with searchable structure", async () => {
@@ -355,7 +395,7 @@ test("gives every page a complete link preview and keeps social channels behind 
   assert.match(rendered["/about/"], /<meta property="og:url" content="https:\/\/qo\.ax\/about\/"/);
   // Records with a raster image preview with their own picture; SVG-only records use the site card.
   assert.match(rendered["/projects/nsicc/"], /<meta property="og:image" content="https:\/\/qo\.ax\/projects\/nsicc\.png"/);
-  assert.match(rendered["/projects/fmi-game-jam/"], /<meta property="og:image" content="https:\/\/qo\.ax\/journal\/sugaming-jam-2026-presentation\.jpg"/);
+  assert.match(rendered["/projects/fmi-game-jam/"], /<meta property="og:image" content="https:\/\/qo\.ax\/events\/sugaming-jam-2026\/gamejam-394\.jpg"/);
   assert.match(rendered["/projects/atanasoff48/"], /<meta property="og:image" content="https:\/\/qo\.ax\/events\/atanasoff48-2026\/atanasoff48-199\.jpg"/);
   assert.equal((rendered["/projects/atanasoff48/"].match(/\/events\/atanasoff48-2026\/atanasoff48-\d+\.jpg/g) ?? []).length >= 6, true, "Atanasoff48 shows its photo gallery");
   assert.equal((rendered["/projects/fmi-game-jam/"].match(/\/events\/sugaming-jam-2026\/gamejam-\d+\.jpg/g) ?? []).length >= 5, true, "SUGAMING Game Jam shows its photo gallery");
@@ -379,7 +419,6 @@ test("exports real playlist videos and local thumbnails without loading an embed
   const home = await render("/");
   const snapshot = JSON.parse(await readFile(new URL("../public/data/youtube-playlist.json", import.meta.url), "utf8"));
   assert.match(home, /id="streams-title"/);
-  assert.match(home, /YouTube streams/);
   assert.ok(home.includes(`https://www.youtube.com/playlist?list=${snapshot.playlistId}`));
   assert.doesNotMatch(home, /<iframe\b|src="https:\/\/(?:i\.ytimg|www\.youtube)/);
   for (const video of snapshot.videos.slice(0, 3)) {
@@ -407,9 +446,18 @@ test("links upcoming events to the stream and never fakes a recording for past o
   }
   // Non-event work has no stream.
   assert.doesNotMatch(await render("/projects/nsicc/"), /data-stream-link/);
-  // The review asked for no decorative photo in the home hero.
+  // The homepage uses a real event photo inside the existing brand silhouette.
   const home = await render("/");
-  assert.doesNotMatch(home, /heroPhoto|heroMedia/);
+  assert.match(home, /brand\/qoax-duck-mono\.svg/);
+  const intro = home.slice(home.indexOf('aria-labelledby="intro-title"'), home.indexOf('id="upcoming"'));
+  assert.match(intro, /Replay the duck intro/);
+  const canonical = await readFile(new URL("../public/brand/qoax-duck-mono.svg", import.meta.url), "utf8");
+  const shapes = (svg) => [...svg.matchAll(/<(?:path|circle)\b[^>]*>/g)].map(([tag]) => tag.replace(/ fill="[^"]*"/g, "").replace(/\s*\/>$/, ">"));
+  const inlineShape = intro.match(/<g id="[^"]+-duck-shape" transform="translate\(860 620\)">([\s\S]*?)<\/g>/)?.[1];
+  assert.ok(inlineShape, "the animated mark uses native SVG geometry");
+  assert.deepEqual(shapes(inlineShape), shapes(canonical), "the native silhouette preserves the original logo artwork");
+  assert.doesNotMatch(intro, />Replay<|Our events|YouTube streams|What’s next|Explore what Qoax does|Event photos by|Qoax is a non-profit technology community in Sofia/);
+  assert.match(intro, /Contact us/);
 });
 
 async function walk(dir) {
@@ -537,7 +585,8 @@ test("never gives two links on one page the same text but different destinations
     const html = (await readFile(url, "utf8")).replace(/<script[\s\S]*?<\/script>/g, "");
     const byName = new Map();
     for (const [, href, inner] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) {
-      const name = inner.replace(/<span aria-hidden="true">[^<]*<\/span>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      // Linked logos are named by their image alt text, not just the accompanying role.
+      const name = inner.replace(/<span aria-hidden="true">[^<]*<\/span>/g, "").replace(/<img\b[^>]*\balt="([^"]*)"[^>]*>/g, "$1 ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
       if (!name) continue;
       // A mailto subject line is a prefill, not a different destination.
       const target = href.replace(/#.*$/, "").replace(/^(mailto:[^?]*)\?.*$/, "$1").replace(/\/$/, "");

@@ -1,0 +1,37 @@
+.intro { position: relative; }
+.trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; appearance: none; line-height: 0; box-shadow: none; background: none; cursor: default; transition: transform .2s ease; }
+.trigger:enabled { cursor: pointer; }
+.trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px; border-radius: 2px; }
+.mark { display: block; width: 100%; height: auto; overflow: visible; }
+.shadow { transform: translate(28px, 28px); }
+/* Translate by one SVG viewport per frame, independently of photo crops. */
+.reel { opacity: 0; transform-box: view-box; }
+.scene[data-mentor] image { transform: scale(1.15); transform-origin: center bottom; transform-box: fill-box; }
+.intro[data-play] .reel { animation: reel 2.8s cubic-bezier(.36, 0, .3, 1) both; }
+.intro[data-play] .finish { animation: settle 2.8s ease both; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .trigger:enabled:hover { transform: rotate(-8deg); }
+}
+
+@keyframes reel {
+  0% { opacity: 1; transform: translateX(0); }
+  22% { transform: translateX(0); }
+  44% { transform: translateX(-100%); }
+  58% { transform: translateX(-100%); }
+  80%, 84% { opacity: 1; transform: translateX(-200%); }
+  100% { opacity: 0; transform: translateX(-200%); }
+}
+@keyframes settle {
+  0%, 84% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 660px) {
+  .shadow { transform: translate(40px, 40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro[data-play] .reel { display: none; animation: none; }
+  .intro[data-play] .finish { animation: none; opacity: 1; }
+  .trigger { transition: none; }
+}

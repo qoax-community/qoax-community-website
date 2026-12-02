@@ -112,14 +112,16 @@ export function SecHead({
   copy,
   action,
   id,
+  compact = false,
 }: {
   title: ReactNode;
   copy?: string;
   action?: ReactNode;
   id?: string;
+  compact?: boolean;
 }) {
   return (
-    <div className={ed.secHead}>
+    <div className={`${ed.secHead}${compact ? ` ${ed.secHeadCompact}` : ""}`}>
       <div>
         <h2 id={id}>{title}</h2>
         {copy && <p>{copy}</p>}
@@ -131,13 +133,14 @@ export function SecHead({
 
 /* ---------- Ruled rows for records ---------- */
 
-export function RecordRow({ entry }: { entry: ArchiveEntry }) {
-  // The date sits on the first line and the year on its own second line, for every row alike.
+export function RecordRow({ entry, compact = false }: { entry: ArchiveEntry; compact?: boolean }) {
+  // Keep date and year separate so the narrow layout can place them on one line.
   const split = entry.year.match(/^(.+)\s(\d{4})$/);
   const date = entry.calendar ? entry.calendar.join(" ") : split?.[1] ?? entry.year;
   const year = entry.calendar ? entry.year.match(/\d{4}/)?.[0] : split?.[2];
+  const uncertainDates = entry.facts?.some(([label, value]) => label === "Dates" && value === "Under discussion");
   return (
-    <Link className={ed.row} href={`/projects/${entry.slug}`}>
+    <Link className={`${ed.row}${compact ? ` ${ed.rowCompact}` : ""}`} href={`/projects/${entry.slug}`}>
       <div className={ed.rowDate}>
         {entry.startsAt ? <time dateTime={entry.startsAt.slice(0, 10)}>{date}</time> : date}
         {year && <small>{year}</small>}
@@ -146,9 +149,9 @@ export function RecordRow({ entry }: { entry: ArchiveEntry }) {
         <h3 className={ed.rowTitle}>{entry.title}</h3>
         <p className={ed.rowExcerpt}>{entry.summary}</p>
       </div>
-      <div className={ed.rowMeta}>
+      <div className={`${ed.rowMeta}${uncertainDates ? ` ${ed.rowMetaDates}` : ""}`}>
         <span className={entry.state === "growing" && entry.kind === "event" ? ed.rowStatusLive : ed.rowStatus}>
-          {entry.signal ?? kindLabels[entry.kind]}
+          {uncertainDates ? "Dates under discussion" : entry.signal ?? kindLabels[entry.kind]}
         </span>
         <small>{entry.location ?? entry.partner}</small>
       </div>
@@ -220,11 +223,13 @@ export function PageHead({
   copy,
   aside,
   crumbs,
+  links,
 }: {
   title: ReactNode;
   copy?: string;
   aside?: ReactNode;
   crumbs?: ReactNode;
+  links?: ReadonlyArray<{ href: string; label: string }>;
 }) {
   return (
     <header className={ed.wrap}>
@@ -240,6 +245,11 @@ export function PageHead({
           </div>
         )}
       </div>
+      {links && links.length > 0 && (
+        <nav className={ed.pageLinks} aria-label="On this page">
+          {links.map((link) => <a href={link.href} key={link.href}>{link.label}<span aria-hidden="true">↓</span></a>)}
+        </nav>
+      )}
     </header>
   );
 }

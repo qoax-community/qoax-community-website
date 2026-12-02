@@ -1,0 +1,17 @@
+# Homepage school network and contact
+
+The home page uses `SchoolNetwork` and `CommunityContact` from `app/community-section.tsx`. Their styles are isolated in `community-section.module.css`; `/schools` and other pages retain their existing layouts.
+
+FMI, Sofia University is included in this education collection at the user's request, with a note identifying it as a university faculty involved in student events. It appears first on both the homepage and `/schools`, following the latest request to put universities ahead of schools; it is not duplicated in the partner marquee. The school order is preserved, with TUES second among schools.
+
+The user's later instruction to prepare “технически” and keep it hidden refers to TU, the Technical University, not a technical rewrite of the ballet article. TU is held in the separate `schoolPartnerDrafts` collection with `hidden: true`. It is not rendered, linked or listed publicly. Its campus, relationship description, official logo and website are not assumed. The ballet article remains its original unpublished preparation draft.
+
+The school collection keeps its original five marks, full names, relationship notes and four project destinations from `schools-data.ts`. On 2026-12-02 the user also confirmed 163rd School Chernorizets Hrabar and 8th School Vasil Levski as locations where Qoax Academy teaches. Both have the note “Qoax Academy classes” and link to their official school websites. The introduction now includes Academy classes as well as internships and events. It uses four open columns on desktop and a consistent logo/text row on narrow screens. Only genuine links receive an arrow, hover underline and focus outline. White logo backgrounds blend into the paper without modifying the original files.
+
+The clients/partners marquee retains its original marks, grey treatment and seamless leftward movement. The visible playback icon was removed at the user's request; hover, a keyboard-focus-only text control and touch pause/resume retain control of the animation. Touch hover is scoped correctly so it cannot leave the strip paused. Reduced motion provides a stable scrollable list.
+
+The closing invitation uses the paper surface and one yellow contact action, with visible email and telephone alternatives. It reuses `ContactForm` with a descriptive trigger label. The form only opens an email draft; the website does not transmit a message. If no email app opens, a selectable draft and copy action provide a fallback, including when clipboard access fails. Editing the message clears stale copy confirmation. The native-dialog scroll lock and close/focus behavior remain active; field borders and focus outlines have measured contrast.
+
+The mobile opening uses concise copy, a larger duck beside its actions and content-driven height rather than a viewport-based minimum that creates a blank gap on tall phones. Its next section remains visible. Homepage event rows use the compact variant of `RecordRow`: date, title, status and location remain visible on phones, while full descriptions stay on event records and desktop. Other pages keep the default record layout. User-facing copy says simply software.
+
+Design evidence, independent reviewer reports and checks: `outputs/ui-hill-climb/community-20261202/`. The comparable core captures are at 1440 and 390 CSS pixels; additional captures cover 768, 320, focus and open dialog. Baseline code snapshots have `.txt` suffixes to avoid compiling archived code.
