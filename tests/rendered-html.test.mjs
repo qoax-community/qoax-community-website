@@ -105,14 +105,15 @@ test("exports the journal with its first Markdown posts", async () => {
   assert.match(notFound, /name="robots" content="noindex, follow"/);
 
   // The school network now includes the two Academy teaching locations at the user's request.
-  // This is a relationship description, without adding a commercial course catalogue or links.
+  // Preserve the main branch's dedicated Academy schools link as well.
   assert.doesNotMatch(journal, /Academy|Академия|qoax\.academy/);
   for (const html of [home, schools]) {
     assert.match(html, /163rd School Chernorizets Hrabar logo/);
     assert.match(html, /8th School Vasil Levski logo/);
     assert.match(html, /Qoax Academy classes/);
-    assert.doesNotMatch(html, /href="https:\/\/qoax\.academy/);
   }
+  assert.doesNotMatch(home, /href="https:\/\/qoax\.academy/);
+  assert.match(schools, /href="https:\/\/qoax\.academy\/schools\/"[^>]*>qoax\.academy\/schools(<!-- -->)? ↗<\/a>/);
   assert.doesNotMatch(home, /"subOrganization"/);
   assert.match(schools, /Schools we/);
   assert.match(schools, /SPGE John Atanasoff logo/);
@@ -191,7 +192,9 @@ test("publishes the FAQ and the About page with searchable structure", async () 
   assert.match(about, /href="\/projects\/fmi-game-jam\/">SUGAMING Game Jam</);
   assert.doesNotMatch(about, />FMI Game Jam<|SU Jam/);
   assert.doesNotMatch(about, /Learning programme/);
-  assert.doesNotMatch(about, /Related initiative|Learning programme|Academy|Академия|qoax\.academy/);
+  assert.match(about, /26 Oct 2026/);
+  assert.match(about, /href="https:\/\/qoax\.academy\/"[^>]*>Qoax Academy opens(<!-- -->)? ↗<\/a>/);
+  assert.doesNotMatch(about, /Related initiative|Learning programme|Коакс Академия/);
   assert.match(about, /contact@qo\.ax/);
   assert.equal((about.match(/<h1[\s>]/g) ?? []).length, 1);
 
@@ -288,8 +291,6 @@ test("exports public legal pages for Google OAuth app domain", async () => {
   assert.match(privacy, /Gmail sending permissions are requested separately/);
   assert.match(terms, /Terms of Use/);
   assert.match(terms, /OAuth permissions/);
-  // Same rule as the Academy check above: the Terms must not suggest that the association sells courses.
-  assert.doesNotMatch(terms, /academy|paid services/i);
   assert.match(gdpr, /GDPR and Browser Storage Notice/);
   assert.match(gdpr, /Email and link tracking/);
   for (const html of [privacy, gdpr]) {

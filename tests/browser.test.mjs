@@ -457,10 +457,12 @@ test("primary and secondary buttons on other pages stay readable on hover and af
     server.close();
   });
 
+  // Next 16.4 names CSS-module classes "<hash>_btn", and 16.3 named them "<file>-module__<hash>__btn".
+  // Match the single underscore that both formats put before the class name.
   const buttons = [
-    { path: "/", selector: 'a[class*="__btn"]' },
-    { path: "/blog/", selector: 'a[class*="__btn"]' },
-    { path: "/schools/", selector: 'a[class*="__btn"]' },
+    { path: "/", selector: 'a[class*="_btn"]' },
+    { path: "/blog/", selector: 'a[class*="_btn"]' },
+    { path: "/schools/", selector: 'a[class*="_btn"]' },
   ];
   for (const viewport of [{ width: 390, height: 844, touch: true }, { width: 1440, height: 900, touch: false }]) {
     const context = await browser.newContext({ viewport, hasTouch: viewport.touch, isMobile: viewport.touch });
@@ -513,7 +515,7 @@ test("duck intro settles, can replay without losing focus, and respects motion a
     const animations = document.querySelector("[data-duck-intro][data-ready]").getAnimations({ subtree: true });
     return animations.length === 2 && animations.every((animation) => animation.playState === "finished");
   });
-  assert.equal(await intro.locator('[class*="__finish"]').evaluate((el) => getComputedStyle(el).opacity), "1", "the intro settles into the solid mark");
+  assert.equal(await intro.locator('[class*="_finish"]').evaluate((el) => getComputedStyle(el).opacity), "1", "the intro settles into the solid mark");
   const replay = page.getByRole("button", { name: "Replay the duck intro" });
   const initialPhotos = await intro.locator("[data-scene]").evaluateAll((images) => images.map((image) => image.getAttribute("href")));
   assert.equal(new Set(initialPhotos).size, 3, "a play has three distinct photos");
@@ -554,7 +556,7 @@ test("duck intro settles, can replay without losing focus, and respects motion a
   await failed.goto(origin);
   await failed.locator("[data-duck-intro][data-failed]").waitFor();
   assert.equal(await failed.getByRole("button", { name: "Replay the duck intro" }).isDisabled(), true, "an unavailable frame keeps the static fallback");
-  assert.equal(await failed.locator('[data-duck-intro] [class*="__finish"]').evaluate((el) => getComputedStyle(el).opacity), "1");
+  assert.equal(await failed.locator('[data-duck-intro] [class*="_finish"]').evaluate((el) => getComputedStyle(el).opacity), "1");
 });
 
 for (const engine of footerEngines) {
@@ -662,7 +664,7 @@ test("the moving photo stays inside the duck's solid silhouette during the hover
       }
     });
     const photo = await duck.screenshot();
-    const referenceStyle = await page.addStyleTag({ content: '[data-duck-intro] [class*="__reel"] { opacity: 0 !important; } [data-duck-intro] [class*="__finish"] { opacity: 1 !important; }' });
+    const referenceStyle = await page.addStyleTag({ content: '[data-duck-intro] [class*="_reel"] { opacity: 0 !important; } [data-duck-intro] [class*="_finish"] { opacity: 1 !important; }' });
     const reference = await duck.screenshot();
     await referenceStyle.evaluate((el) => el.remove());
     const pixels = await page.evaluate(async ({ photo, reference }) => {
@@ -882,7 +884,7 @@ test("every page fits a 390px phone without widening or scrolling sideways", asy
     assert.equal(inner, 390, `${route}: lays out at the phone width, not ${inner}px`);
     assert.ok(scroll <= 390, `${route}: no sideways scroll (${scroll}px wide)`);
     // The registration notice reads as one paragraph, with the address inline.
-    for (const notice of await page.locator('[class*="__notice"]').all()) {
+    for (const notice of await page.locator('[class*="_notice"]').all()) {
       const lines = await notice.evaluate((el) => [...el.childNodes].length > 1 && getComputedStyle(el).display);
       assert.notEqual(lines, "flex", `${route}: the notice is a paragraph, not a row of columns`);
     }
