@@ -55,6 +55,7 @@ gives the details.
 - `npm run build` exports the complete site into `out/`.
 - `npm test` builds and verifies every public route.
 - every push to `main` rebuilds and force-replaces `gh-pages` with only the generated static files.
+- `release/**` branches run the same tests and required commit checks before promotion to `main`; they do not publish or post PR comments.
 
 ## Optional analytics
 
