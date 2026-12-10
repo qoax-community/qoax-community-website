@@ -29,8 +29,8 @@ const groups: Array<{ number: string; title: React.ReactNode; copy: string; kind
   {
     number: "03",
     title: "Long-term partnerships",
-    copy: "Technology schools across Bulgaria whose students take part in our programmes.",
-    kinds: ["school"],
+    copy: "Technology schools and independent communities we support through practical collaboration.",
+    kinds: ["school", "community"],
   },
 ];
 
@@ -43,7 +43,7 @@ export default function WorkPage() {
         links={[
           { href: "#work-01", label: "Students and events" },
           { href: "#work-02", label: "Civic and cultural work" },
-          { href: "#work-03", label: "School partnerships" },
+          { href: "#work-03", label: "Long-term partnerships" },
         ]}
       />
 

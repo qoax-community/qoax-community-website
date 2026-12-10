@@ -3,10 +3,11 @@ import { STREAM_PLAYLIST_URL } from "./streams-data";
 
 export type AchievementState = "unlocked" | "growing" | "locked";
 
-export type AchievementKind = "event" | "programme" | "culture" | "ngo" | "school";
+export type AchievementKind = "event" | "community" | "programme" | "culture" | "ngo" | "school";
 
 export const kindLabels: Record<AchievementKind, string> = {
   event: "Event",
+  community: "Community",
   programme: "Programme",
   culture: "Culture",
   ngo: "Non-profit",
@@ -139,11 +140,11 @@ const achievementBranchDefinitions: AchievementBranch[] = [
       {
         "id": "system-society-bulgaria",
         "title": "System Society Bulgaria",
-        "subtitle": "From systems fundamentals to new ideas in AI",
-        "summary": "Six monthly evenings pairing a systems programming foundation with the innovation built on it. Two talks, questions and networking with the speakers, organized and streamed live by Qoax Community.",
+        "subtitle": "A community for systems programming and AI",
+        "summary": "System Society Bulgaria brings engineers and researchers together around systems programming and AI. Founded by Dimitar Anastasov, the community hosts meetings with support and live broadcast production from Qoax Community.",
         "year": "Dates to be announced",
         "state": "growing",
-        "kind": "event",
+        "kind": "community",
         "priority": 5,
         "signal": "In preparation",
         "mark": "SS",
@@ -152,12 +153,12 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         "imageAspectRatio": "1600 / 900",
         "imageAlt": "The original System Society Bulgaria wordmark in dark ink and green",
         "partner": "Qoax Community",
-        "partnerLabel": "Organized by",
+        "partnerLabel": "Supported by",
         "streamPending": true,
         contactCopy: {
-          heading: "About the meetings",
-          description: "Contact the Qoax team with questions about the series or its live broadcast.",
-          label: "Ask about System Society",
+          heading: "Support and live broadcasts",
+          description: "Contact Qoax about our support for System Society Bulgaria and the planned live broadcasts.",
+          label: "Contact the Qoax team",
         },
         "facts": [
           [
@@ -173,7 +174,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
             "Live, by the Qoax team"
           ]
         ],
-        "detail": "Each evening connects how a part of a computer works with a new idea built on that foundation. The series is for engineers, researchers, founders and students with practical experience. Dimitar Anastasov initiated System Society Bulgaria; Qoax Community organizes the event and its team will produce the online livestream.",
+        "detail": "Dimitar Anastasov founded System Society Bulgaria as a community for engineers, researchers, founders and students with practical experience. The community organizes meetings connecting systems fundamentals with new ideas in AI. Qoax Community supports the initiative and will produce the live broadcasts.",
         "notice": "The first meeting’s date and venue will be announced in Luma. The livestream link and platform have not been announced.",
         "story": [
           {
@@ -201,48 +202,6 @@ const achievementBranchDefinitions: AchievementBranch[] = [
             ]
           },
           {
-            "title": "Page Fault: how ChatGPT fits in memory",
-            "paragraphs": [
-              "Foundation: Why every program thinks all the memory is its own. Virtual memory, page tables, TLB and copy-on-write, with a demonstration using 4 KB and 2 MB pages.",
-              "Innovation: The same GPU, 2–4× more users: PagedAttention. KV cache and paging in language-model servers; how vLLM manages memory as users arrive."
-            ]
-          },
-          {
-            "title": "Edge Case: AI on the device, all the way to orbit",
-            "paragraphs": [
-              "Foundation: The same algorithm, ten times faster. CPU caches, branch prediction, SIMD and matrix units; a loop before and after optimization.",
-              "Innovation: AI in orbit: the ultimate edge device. Small models on a satellite, choosing which images to keep under energy, heat and radiation constraints."
-            ]
-          },
-          {
-            "title": "Kernel Launch: the GPU needs an operating system",
-            "paragraphs": [
-              "Foundation: From one CUDA call to thousands of threads. GPU architecture, kernel launch and resource sharing; two tasks running separately and together on one GPU.",
-              "Innovation: Expensive GPUs sitting idle. LithOS and gpu_ext; how operating systems and driver policies allocate GPU resources."
-            ]
-          },
-          {
-            "title": "Safe Mode: security from the kernel to the network",
-            "paragraphs": [
-              "Foundation: Protecting Linux from within with eBPF. Verified programs in a running kernel, observing processes, files and connections.",
-              "Innovation: Changing the locks of the whole internet. Quantum computers and cryptography; what the ML-KEM and ML-DSA standards change."
-            ]
-          },
-          {
-            "title": "Rounding Error: how few bits does a model need?",
-            "paragraphs": [
-              "Foundation: The bugs hidden in every number. IEEE 754, float and why 0.1 + 0.2 ≠ 0.3; range and precision in FP32, FP16 and BF16.",
-              "Innovation: From 140 GB to 35 GB: models in 4 bits. Quantization, microscaling and outliers; one model in 16, 8 and 4 bits."
-            ]
-          },
-          {
-            "title": "Evicted: teaching computers what to forget",
-            "paragraphs": [
-              "Foundation: What to evict: the choice behind every fast system. The memory hierarchy and LRU, Clock and FIFO policies; what to keep and what to discard.",
-              "Innovation: Caches that predict the future. Machine learning for cache policies; a trained cache compared with LRU on real traffic."
-            ]
-          },
-          {
             "title": "Watch online",
             "paragraphs": [
               "You can follow the meetings online. The Qoax team will broadcast them live; follow the calendar for the announced dates and viewing details."
@@ -251,7 +210,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         ],
         "links": [
           [
-            "Official event site",
+            "Official community site",
             "https://systemsociety.qo.ax/"
           ],
           [
@@ -263,8 +222,12 @@ const achievementBranchDefinitions: AchievementBranch[] = [
             "https://www.linkedin.com/company/system-society-bulgaria/"
           ],
           [
-            "Contact the initiator",
+            "Contact the founder",
             "mailto:dimitar@qo.ax"
+          ],
+          [
+            "Dimitar on GitHub",
+            "https://github.com/anastassow"
           ]
         ]
       },

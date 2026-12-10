@@ -22,6 +22,7 @@ export default function EventsPage() {
   const upcomingIds = new Set(upcoming.map((entry) => entry.id));
   const past = nonprofitEntries.filter((entry) => entry.kind === "event" && !upcomingIds.has(entry.id));
   const programmes = nonprofitEntries.filter((entry) => entry.kind === "programme");
+  const communities = nonprofitEntries.filter((entry) => entry.kind === "community");
 
   return (
     <Shell>
@@ -32,6 +33,7 @@ export default function EventsPage() {
           { href: "#confirmed", label: "Confirmed dates" },
           ...(undated.length ? [{ href: "#preparation", label: "In preparation" }] : []),
           { href: "#programmes", label: "Programmes" },
+          ...(communities.length ? [{ href: "#communities", label: "Community meetups" }] : []),
           ...(past.length ? [{ href: "#past", label: "Past events" }] : []),
         ]}
       />
@@ -70,6 +72,19 @@ export default function EventsPage() {
           <div className={ed.rows}>{programmes.map((entry) => <RecordRow entry={entry} key={entry.slug} />)}</div>
         </div>
       </section>
+
+      {communities.length > 0 && (
+        <section className={ed.sec} aria-labelledby="communities-title" id="communities">
+          <div className={ed.wrap}>
+            <SecHead
+              id="communities-title"
+              title="Community meetups"
+              copy="Meetings organized by independent communities, with support from Qoax."
+            />
+            <div className={ed.rows}>{communities.map((entry) => <RecordRow entry={entry} key={entry.slug} />)}</div>
+          </div>
+        </section>
+      )}
 
       {past.length > 0 && (
         <section className={ed.sec} aria-labelledby="past-title" id="past">
