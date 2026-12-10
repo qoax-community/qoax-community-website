@@ -72,7 +72,7 @@ export type Achievement = {
   links?: Array<[string, string]>;
   /** Direct link to this event's livestream or its recording. */
   stream?: string;
-  /** Broadcast confirmed, but its platform and link have not been announced. */
+  /** No event-specific stream is available yet; do not link the generic playlist. */
   streamPending?: boolean;
   contactCopy?: { heading: string; description: string; label: string };
 };
@@ -415,7 +415,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         title: "chillj jam",
         metaTitle: "chillj jam: TU game jam, 6–7 February 2027",
         subtitle: "The TU game jam",
-        summary: "Build a game with your team at chillj jam, the TU game jam on 6–7 February 2027. Mentors support the teams as they turn an idea into a playable project.",
+        summary: "TU game jam on 6–7 February 2027.",
         year: "6–7 Feb 2027",
         startsAt: "2027-02-06T00:00:00+02:00",
         calendar: ["6–7", "Feb"],
@@ -425,8 +425,8 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         signal: "Announced",
         mark: "CJ",
         facts: [["Format", "Game jam"], ["Dates", "6–7 February 2027"]],
-        detail: "chillj jam brings the TU game jam to teams beyond SPGE John Atanasoff. Participants make a game with support from mentors, then present their projects. Qoax handles logistics, design, sponsors and social media.",
-        notice: "The venue and daily schedule will be announced once confirmed.",
+        detail: "Details will be updated soon.",
+        streamPending: true,
       },
       {
         id: "john-atanasoff-open-day-2027",

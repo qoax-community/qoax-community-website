@@ -429,13 +429,16 @@ test("exports real playlist videos and local thumbnails without loading an embed
 });
 
 test("links upcoming events to the stream and never fakes a recording for past ones", async () => {
-  const upcoming = ["/projects/john-atanasoff-game-jam-2026/"];
+  const upcoming = ["/projects/fmi-esports-tournament-2027/"];
   for (const pathname of upcoming) {
     const html = await render(pathname);
     assert.match(html, /<a[^>]*href="https:\/\/www\.youtube\.com\/playlist\?list=PLNQyuRkW5vUw"[^>]*data-stream-link=""/, `${pathname} has a stream link`);
     assert.match(html, /<h3>Stream<\/h3>/, `${pathname} has a stream card`);
   }
-  assert.match(await render("/projects/john-atanasoff-game-jam-2026/"), />Watch live on YouTube</);
+  for (const slug of ["john-atanasoff-game-jam-2026", "system-society-bulgaria"]) {
+    const html = await render(`/projects/${slug}/`);
+    assert.doesNotMatch(html, /data-stream-link|<h3>Stream<\/h3>|>Watch live on YouTube</, `${slug} has no stream action before a link is available`);
+  }
   // Completed events without a known recording URL get no stream link at all.
   for (const pathname of ["/projects/fmi-game-jam/", "/projects/atanasoff48/"]) {
     assert.doesNotMatch(await render(pathname), /data-stream-link/, `${pathname} has no invented recording link`);
