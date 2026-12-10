@@ -67,7 +67,12 @@ test("project imagery preserves whole logos and source compositions on desktop a
   const { server, origin } = await serve();
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const routes = (await readdir(join(root, "projects"), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => `/projects/${entry.name}/`);
-  assert.equal(routes.length, 15, "all published project records are inspected");
+  const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
+  const publishedRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(([, url]) => new URL(url).pathname)
+    .filter((path) => path.startsWith("/projects/"));
+  assert.ok(publishedRoutes.length > 0, "published project records exist");
+  assert.deepEqual([...routes].sort(), publishedRoutes.sort(), "all published project records are inspected");
   for (const width of [1440, 390, 320]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     for (const route of routes) {
