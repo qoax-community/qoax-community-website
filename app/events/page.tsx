@@ -7,8 +7,8 @@ import ed from "../editorial.module.css";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Qoax Community events: hackathons, game jams and tournaments",
-    description: "Hackathons, game jams, and gaming tournaments that Qoax Community runs with schools and universities in Sofia, with confirmed dates and past results.",
+    title: "Qoax Community events: meetups, hackathons and game jams",
+    description: "Technical meetups, hackathons, game jams and gaming tournaments organized or supported by Qoax Community, with confirmed dates and plans.",
     path: "/events/",
   }),
 };
@@ -27,7 +27,7 @@ export default function EventsPage() {
     <Shell>
       <PageHead
         title="Events"
-        copy="Hackathons, game jams and tournaments with schools and universities. Find your next event or revisit what we’ve made together."
+        copy="Technical meetups, hackathons, game jams and tournaments. Find your next event or revisit what we’ve made together."
         links={[
           { href: "#confirmed", label: "Confirmed dates" },
           ...(undated.length ? [{ href: "#preparation", label: "In preparation" }] : []),

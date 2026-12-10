@@ -72,15 +72,19 @@ export type Achievement = {
   links?: Array<[string, string]>;
   /** Direct link to this event's livestream or its recording. */
   stream?: string;
+  /** Broadcast confirmed, but its platform and link have not been announced. */
+  streamPending?: boolean;
+  contactCopy?: { heading: string; description: string; label: string };
 };
 
 /**
  * Where to watch an event. A completed event only links to its own recording, never to the
  * generic playlist. An upcoming event without a direct link points to the stream playlist.
  */
-export function streamFor(achievement: Pick<Achievement, "kind" | "stream" | "state">) {
+export function streamFor(achievement: Pick<Achievement, "kind" | "stream" | "state" | "streamPending">) {
   if (achievement.kind !== "event") return undefined;
   if (achievement.stream) return { url: achievement.stream, direct: true };
+  if (achievement.streamPending) return undefined;
   if (achievement.state === "unlocked") return undefined;
   return { url: STREAM_PLAYLIST_URL, direct: false };
 }
@@ -106,6 +110,164 @@ const achievementBranchDefinitions: AchievementBranch[] = [
     color: "#a78bfa",
     rgb: "167, 139, 250",
     achievements: [
+      {
+        id: "mice-at-the-opera-2026",
+        title: "Мишките отиват на опера",
+        metaTitle: "Мишките отиват на опера: ballet livestream by Qoax",
+        subtitle: "A ballet performance, live on screen",
+        summary: "A ballet performance based on Maria Doneva’s work reached viewers online on 6 December 2026. Qoax filmed the performance and produced its live broadcast; the recording is available on Classic Tiara’s channel.",
+        year: "6 Dec 2026",
+        startsAt: "2026-12-06T19:02:50+02:00",
+        calendar: ["6", "Dec"],
+        state: "unlocked",
+        kind: "event",
+        priority: 5,
+        signal: "Recording available",
+        mark: "MT",
+        portfolio: true,
+        image: "/events/mice-at-the-opera-2026/recording.jpg",
+        imageAspectRatio: "480 / 360",
+        imageAlt: "The published cover of the ballet recording, Мишките отиват на опера",
+        imageCredit: "Recording cover: Classic Tiara on YouTube",
+        partner: "Classic Tiara",
+        partnerLabel: "Recording published by",
+        stream: "https://www.youtube.com/live/ivLpB4m1EI0",
+        facts: [["Performance", "Ballet"], ["Qoax’s role", "Filming and live broadcast"]],
+        detail: "The performance “Мишките отиват на опера” is based on Maria Doneva’s work. Qoax handled the filming and live broadcast, bringing the stage to viewers watching online. The recording remains available on Classic Tiara’s YouTube channel.",
+        links: [["Classic Tiara on YouTube", "https://www.youtube.com/@ClassicTiara"]],
+      },
+      {
+        "id": "system-society-bulgaria",
+        "title": "System Society Bulgaria",
+        "subtitle": "From systems fundamentals to new ideas in AI",
+        "summary": "Six monthly evenings pairing a systems programming foundation with the innovation built on it. Two talks, questions and networking with the speakers, organized and streamed live by Qoax Community.",
+        "year": "Dates to be announced",
+        "state": "growing",
+        "kind": "event",
+        "priority": 5,
+        "signal": "In preparation",
+        "mark": "SS",
+        "href": "https://systemsociety.qo.ax/",
+        "image": "/events/system-society-bulgaria/identity.svg",
+        "imageAspectRatio": "1600 / 900",
+        "imageAlt": "The original System Society Bulgaria wordmark in dark ink and green",
+        "partner": "Qoax Community",
+        "partnerLabel": "Organized by",
+        "streamPending": true,
+        contactCopy: {
+          heading: "About the meetings",
+          description: "Contact the Qoax team with questions about the series or its live broadcast.",
+          label: "Ask about System Society",
+        },
+        "facts": [
+          [
+            "Season",
+            "Six monthly meetings"
+          ],
+          [
+            "Format",
+            "Two talks per evening"
+          ],
+          [
+            "Broadcast",
+            "Live, by the Qoax team"
+          ]
+        ],
+        "detail": "Each evening connects how a part of a computer works with a new idea built on that foundation. The series is for engineers, researchers, founders and students with practical experience. Dimitar Anastasov initiated System Society Bulgaria; Qoax Community organizes the event and its team will produce the online livestream.",
+        "notice": "The first meeting’s date and venue will be announced in Luma. The livestream link and platform have not been announced.",
+        "story": [
+          {
+            "title": "An evening at System Society",
+            "paragraphs": [
+              "Each talk lasts 30 minutes, followed by 10 minutes for questions."
+            ],
+            "timeline": [
+              [
+                "18:00–18:40",
+                "Welcome and introductions; opening at 18:30"
+              ],
+              [
+                "18:40–19:20",
+                "Talk 1: the foundation"
+              ],
+              [
+                "19:20–20:00",
+                "Talk 2: the innovation"
+              ],
+              [
+                "20:00–21:00",
+                "Networking with the speakers"
+              ]
+            ]
+          },
+          {
+            "title": "Page Fault: how ChatGPT fits in memory",
+            "paragraphs": [
+              "Foundation: Why every program thinks all the memory is its own. Virtual memory, page tables, TLB and copy-on-write, with a demonstration using 4 KB and 2 MB pages.",
+              "Innovation: The same GPU, 2–4× more users: PagedAttention. KV cache and paging in language-model servers; how vLLM manages memory as users arrive."
+            ]
+          },
+          {
+            "title": "Edge Case: AI on the device, all the way to orbit",
+            "paragraphs": [
+              "Foundation: The same algorithm, ten times faster. CPU caches, branch prediction, SIMD and matrix units; a loop before and after optimization.",
+              "Innovation: AI in orbit: the ultimate edge device. Small models on a satellite, choosing which images to keep under energy, heat and radiation constraints."
+            ]
+          },
+          {
+            "title": "Kernel Launch: the GPU needs an operating system",
+            "paragraphs": [
+              "Foundation: From one CUDA call to thousands of threads. GPU architecture, kernel launch and resource sharing; two tasks running separately and together on one GPU.",
+              "Innovation: Expensive GPUs sitting idle. LithOS and gpu_ext; how operating systems and driver policies allocate GPU resources."
+            ]
+          },
+          {
+            "title": "Safe Mode: security from the kernel to the network",
+            "paragraphs": [
+              "Foundation: Protecting Linux from within with eBPF. Verified programs in a running kernel, observing processes, files and connections.",
+              "Innovation: Changing the locks of the whole internet. Quantum computers and cryptography; what the ML-KEM and ML-DSA standards change."
+            ]
+          },
+          {
+            "title": "Rounding Error: how few bits does a model need?",
+            "paragraphs": [
+              "Foundation: The bugs hidden in every number. IEEE 754, float and why 0.1 + 0.2 ≠ 0.3; range and precision in FP32, FP16 and BF16.",
+              "Innovation: From 140 GB to 35 GB: models in 4 bits. Quantization, microscaling and outliers; one model in 16, 8 and 4 bits."
+            ]
+          },
+          {
+            "title": "Evicted: teaching computers what to forget",
+            "paragraphs": [
+              "Foundation: What to evict: the choice behind every fast system. The memory hierarchy and LRU, Clock and FIFO policies; what to keep and what to discard.",
+              "Innovation: Caches that predict the future. Machine learning for cache policies; a trained cache compared with LRU on real traffic."
+            ]
+          },
+          {
+            "title": "Watch online",
+            "paragraphs": [
+              "You can follow the meetings online. The Qoax team will broadcast them live; follow the calendar for the announced dates and viewing details."
+            ]
+          }
+        ],
+        "links": [
+          [
+            "Official event site",
+            "https://systemsociety.qo.ax/"
+          ],
+          [
+            "Follow the meetings in Luma",
+            "https://luma.com/system-society-bulgaria"
+          ],
+          [
+            "System Society on LinkedIn",
+            "https://www.linkedin.com/company/system-society-bulgaria/"
+          ],
+          [
+            "Contact the initiator",
+            "mailto:dimitar@qo.ax"
+          ]
+        ]
+      },
       {
         id: "atanasoff48",
         title: "Atanasoff48",
@@ -250,21 +412,21 @@ const achievementBranchDefinitions: AchievementBranch[] = [
       },
       {
         id: "john-atanasoff-game-jam-2026",
-        title: "Atanasoff Jam",
-        metaTitle: "Atanasoff Jam at SPGE John Atanasoff",
-        subtitle: "The SPGE John Atanasoff game jam",
-        summary: "A game jam at SPGE John Atanasoff in January to February 2027: teams make a game together, with mentors, and present the finished projects.",
-        year: "Jan-Feb 2027",
+        title: "chillj jam",
+        metaTitle: "chillj jam: TU game jam, 6–7 February 2027",
+        subtitle: "The TU game jam",
+        summary: "Build a game with your team at chillj jam, the TU game jam on 6–7 February 2027. Mentors support the teams as they turn an idea into a playable project.",
+        year: "6–7 Feb 2027",
+        startsAt: "2027-02-06T00:00:00+02:00",
+        calendar: ["6–7", "Feb"],
         state: "growing",
         kind: "event",
         priority: 4,
-        signal: "Planned",
-        mark: "AJ",
-        partner: "SPGE John Atanasoff",
-        location: "SPGE John Atanasoff, Sofia",
-        facts: [["Format", "Game jam"], ["Period", "Jan-Feb 2027"], ["Dates", "Under discussion"]],
-        detail: "Atanasoff Jam is the game jam of SPGE John Atanasoff. Teams make a game together with support from mentors, then present the finished projects. Qoax handles logistics, design, sponsors, and social media.",
-        notice: "31 January to 2 February 2027 is under discussion. Confirmed dates will be published here.",
+        signal: "Announced",
+        mark: "CJ",
+        facts: [["Format", "Game jam"], ["Dates", "6–7 February 2027"]],
+        detail: "chillj jam brings the TU game jam to teams beyond SPGE John Atanasoff. Participants make a game with support from mentors, then present their projects. Qoax handles logistics, design, sponsors and social media.",
+        notice: "The venue and daily schedule will be announced once confirmed.",
       },
       {
         id: "john-atanasoff-open-day-2027",

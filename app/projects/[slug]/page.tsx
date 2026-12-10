@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const mailAction = {
     key: "mail",
     href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(entry.title)}`,
-    label: isCompletedEvent ? "Ask about this event" : isEvent ? "Join as a school or partner" : "Ask about this work",
+    label: entry.contactCopy?.label ?? (isCompletedEvent ? "Ask about this event" : isEvent ? "Join as a school or partner" : "Ask about this work"),
     external: false,
   };
   const liveAction = liveUrl
@@ -246,13 +246,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 )}
 
                 <div className={styles.sideCard}>
-                  <h3>{isCompletedEvent ? "About this event" : isEvent ? "Bring your team" : "Get involved"}</h3>
+                  <h3>{entry.contactCopy?.heading ?? (isCompletedEvent ? "About this event" : isEvent ? "Bring your team" : "Get involved")}</h3>
                   <p>
-                    {isCompletedEvent
+                    {entry.contactCopy?.description ?? (isCompletedEvent
                       ? "For questions about the completed event, contact the Qoax team directly."
                       : isEvent
                       ? "Schools, student clubs, and universities that want to send teams or help organize can reach us directly."
-                      : "Students, teachers, and organizations connected to this work can reach the Qoax team directly."}
+                      : "Students, teachers, and organizations connected to this work can reach the Qoax team directly.")}
                   </p>
                   <div className={styles.sideCardAction}>
                     <Button href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(entry.title)}`} variant="secondary" small>{mailAction.label}</Button>
