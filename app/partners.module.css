@@ -37,3 +37,40 @@
   .track { animation: none; }
   .logos[aria-hidden="true"] { display: none; }
 }
+
+.toggle {
+  display: inline-flex; gap: 10px; align-items: center; flex: none;
+  padding: 10px 14px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 6px;
+  background: white; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.toggle:is(:hover, :focus-visible) { border-color: var(--ink); }
+.toggle[aria-expanded="true"] { background: var(--ink); color: white; }
+.section[data-expanded="true"] .track { display: block; width: auto; animation: none; }
+.section[data-expanded="true"] .logos {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; align-items: stretch;
+}
+.section[data-expanded="true"] li {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding: 12px 12px 20px; background: white; border-radius: 10px; text-align: center;
+}
+.section[data-expanded="true"] .brand { position: static; width: 100%; }
+.section[data-expanded="true"] a.brand::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.section[data-expanded="true"] a.brand:is(:hover, :focus-visible)::after { box-shadow: inset 0 0 0 1px var(--ink); }
+.section[data-expanded="true"] .logo { max-width: 90%; max-height: 54px; opacity: 1; }
+.caption { display: grid; gap: 4px; font-size: 15px; line-height: 1.4; }
+.caption span { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .toggle svg { transition: transform 230ms ease-out; }
+  .toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+  .section[data-expanded="true"] li { animation: reveal 200ms ease-out; }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(5px); } }
+@media (max-width: 900px) {
+  .section[data-expanded="true"] .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .heading { gap: 12px; flex-wrap: wrap; }
+  .section[data-expanded="true"] .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .caption { font-size: 14px; }
+  .toggle { padding-inline: 10px; font-size: 13px; }
+}

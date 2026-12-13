@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getArchiveEntry } from "../../archive-data";
+import { getArchiveEntry, recordPhotos } from "../../archive-data";
+import { PhotoLink, PhotoViewer } from "../../photo-viewer";
 import { authors, categoryAnchor, formatDate, groupPostsByCategory, getPost, postPreviewImage, posts, readingTime, relatedPosts, shortDate, wordCount } from "../../blog-data";
 import { pageMetadata } from "../../seo";
 import { Ava, Btn, ContentBlock, Cta, PostCard, Shell } from "../../editorial";
@@ -140,6 +142,17 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <section aria-labelledby={`${section.id}-heading`} key={section.id}>
                 <h2 id={section.id}><span id={`${section.id}-heading`}>{section.heading}</span></h2>
                 {section.blocks.map((block, blockIndex) => <ContentBlock block={block} key={`${section.id}-${blockIndex}`} />)}
+                {index === 0 && post.showRecordImage && record?.image && (
+                  <figure>
+                    <PhotoViewer photos={recordPhotos(record)}>
+                      <PhotoLink src={record.image}>
+                        <Image src={record.image} alt={record.imageAlt ?? record.title} width={900} height={600}
+                          style={{ width: "100%", height: "auto" }} />
+                      </PhotoLink>
+                    </PhotoViewer>
+                    {record.imageCredit && <figcaption>{record.imageCredit}</figcaption>}
+                  </figure>
+                )}
                 {index === 0 && post.pull && (
                   <blockquote className={ed.pull}>
                     <p>{post.pull.text}</p>

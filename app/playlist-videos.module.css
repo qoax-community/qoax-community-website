@@ -21,7 +21,6 @@
 }
 
 .card:hover { border-color: var(--line-strong); }
-.card:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
 
 .picture {
   position: relative;
@@ -52,6 +51,15 @@
 .more p, .empty { color: var(--muted); font-size: 14px; }
 .more button { min-height: 44px; cursor: pointer; }
 .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.card:is(:hover, :focus-visible) .play { color: var(--ink); background: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .play { transition: color 160ms ease-out, background-color 160ms ease-out; }
+  .picture img { transition: scale 270ms ease-out; }
+  .card:is(:hover, :focus-visible) .picture img { scale: 1.025; }
+  .card:is(:hover, :focus-visible) .play svg { animation: play 260ms ease-out; }
+}
+@keyframes play { 45% { transform: translateX(3px); } }
 
 @media (max-width: 960px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

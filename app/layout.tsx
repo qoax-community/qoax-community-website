@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Qoax Community: hackathons, game jams and mentoring in Sofia",
   description:
-    "Qoax Community is an independent non-profit in Sofia, Bulgaria. We build useful software, teach project-led programming, and support schools, students, artists, and civic organizations.",
+    "Learn to code at Qoax Academy, join a hackathon or game jam in Sofia, and explore event photography, live streams and recordings from Qoax Community.",
   keywords: [
     "Qoax",
     "QOAX Community",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Qoax Community: hackathons, game jams and mentoring in Sofia",
-    description: "An independent non-profit in Sofia. Hackathons, game jams and school programmes for students, plus software for artists and civic groups.",
+    description: "Explore Qoax Academy, hackathons and game jams in Sofia, event photography, live streams and recordings.",
     type: "website",
     locale: "en_US",
     siteName: "Qoax Community",

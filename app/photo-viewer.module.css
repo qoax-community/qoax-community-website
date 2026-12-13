@@ -1,0 +1,84 @@
+.more {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.more button { min-height: 44px; cursor: pointer; }
+
+.link {
+  display: block;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.expand {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px;
+  border-radius: 6px;
+  background: #10100fd9;
+  color: white;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .link:not(:hover, :focus-visible) .expand { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .expand { transition: opacity 160ms ease-out; }
+  .expand path { transition: transform 220ms ease-out; }
+  .link:is(:hover, :focus-visible) .expand path:first-child { transform: translate(2px, -2px); }
+  .link:is(:hover, :focus-visible) .expand path:last-child { transform: translate(-2px, 2px); }
+  .toolbar button { transition: scale 140ms ease-out, color 140ms ease-out, background-color 140ms ease-out; }
+  .toolbar button:active { scale: .93; }
+}
+
+.link:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(96vw, 1600px);
+  height: 96dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  color: white;
+}
+
+.viewer[open] { display: flex; flex-direction: column; gap: 12px; }
+.viewer::backdrop { background: #10100f; }
+.toolbar { display: flex; align-items: center; gap: 8px; padding-inline: 6px; }
+.toolbar span { margin-right: auto; font-variant-numeric: tabular-nums; }
+.toolbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  color: white;
+  background: #ffffff10;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+.toolbar button:hover, .toolbar button:focus-visible { background: white; color: var(--ink); }
+.frame { flex: 1; position: relative; min-height: 0; touch-action: pan-y pinch-zoom; }
+.frame img { object-fit: contain; }
+.caption { text-align: center; font-size: 14px; }

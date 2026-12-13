@@ -13,8 +13,7 @@
 .prose > div + p { margin-top: 1em; }
 .prose ol { margin: 20px 0 20px 1.5em; padding-left: 4px; list-style: decimal; }
 .prose li + li { margin-top: 12px; }
-.document p a, .timeline a, .contents a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
-.document a:hover { text-decoration-color: currentColor; }
+.document p a, .timeline a, .contents a { color: var(--ink); font-weight: 600; }
 .principles li + li { margin-top: 24px; }
 .principles h3 { margin: 0 0 6px; }
 .timeline > div + div { margin-top: 28px; }

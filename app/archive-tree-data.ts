@@ -27,6 +27,9 @@ export type GalleryImage = {
   caption?: string;
   /** Source ratio when it differs from the gallery's usual 3:2 photographs. */
   aspectRatio?: string;
+  /** Framing for the thumbnail only. The viewer always shows the complete image. */
+  thumbnail?: { scale: number; origin: string };
+  squarePosition?: string;
 };
 
 export type Achievement = {
@@ -70,6 +73,8 @@ export type Achievement = {
   facts?: Array<[string, string]>;
   story?: StorySection[];
   gallery?: GalleryImage[];
+  /** Optional editorial selection for the homepage while this gallery is recent. */
+  homepagePhotos?: GalleryImage[];
   links?: Array<[string, string]>;
   /** Direct link to this event's livestream or its recording. */
   stream?: string;
@@ -101,6 +106,17 @@ export type AchievementBranch = {
   achievements: Achievement[];
 };
 
+const startupSocietyCover = {
+  src: "/events/sofia-startup-society-002/sss-5882.jpg",
+  alt: "The host turns towards the speakers with a microphone in hand",
+};
+const startupSocietyCamera = {
+  src: "/events/sofia-startup-society-002/sss-6146.jpg",
+  alt: "A camera operator wearing an earpiece against a yellow wall",
+  thumbnail: { scale: 1.59, origin: "100% 47%" },
+  squarePosition: "74% 50%",
+};
+
 const achievementBranchDefinitions: AchievementBranch[] = [
   {
     slug: "nonprofit",
@@ -111,6 +127,62 @@ const achievementBranchDefinitions: AchievementBranch[] = [
     color: "#a78bfa",
     rgb: "167, 139, 250",
     achievements: [
+      {
+        id: "sofia-startup-society-002",
+        title: "Sofia Startup Society #002",
+        metaTitle: "Sofia Startup Society #002 live broadcast by Qoax",
+        subtitle: "Your first 10 customers",
+        summary: "How do you win a customer who’s never heard of you? Siyanna Lilova and Nick Todorov shared their experience at Sofia Tech Park. Qoax produced the live broadcast.",
+        year: "10 Dec 2026",
+        startsAt: "2026-12-10T18:30:00+02:00",
+        calendar: ["10", "Dec"],
+        state: "unlocked",
+        kind: "event",
+        priority: 5,
+        signal: "Recording available",
+        mark: "SSS",
+        image: startupSocietyCover.src,
+        imageAspectRatio: "3 / 2",
+        imageAlt: startupSocietyCover.alt,
+        homepagePhotos: [startupSocietyCover, startupSocietyCamera],
+        imageCredit: "Photo: Radislav Gachevski",
+        partner: "Sofia Startup Society",
+        partnerLabel: "Organised by",
+        location: "The Venue, Sofia Tech Park",
+        stream: "https://www.youtube.com/watch?v=VhvmIfzI9TQ",
+        facts: [["Host", "Kaloyan Anastasov"], ["Live production", "Qoax"]],
+        detail: "At Sofia Startup Society’s first meetup in November, one question kept coming up. How do you find your first paying customers? There was more to say than time allowed, so the organisers gave it the whole second evening.",
+        story: [
+          {
+            title: "Two routes to a first sale",
+            paragraphs: [
+              "Siyanna Lilova and her co-founders showed their AI assistant, Правен Интелект, to law firms they knew. Soon lawyers they’d never met began finding and buying it on their own.",
+              "Nick Todorov’s team at LimeChain won work abroad through recommendations. The two founders joined host Kaloyan Anastasov to talk about who paid first, how they set a price and where the next customer came from.",
+            ],
+          },
+        ],
+        gallery: [
+          { src: "/events/sofia-startup-society-002/sss-5766.jpg", alt: "The host opens the evening in front of the presentation screen" },
+          { src: "/events/sofia-startup-society-002/sss-5890.jpg", alt: "Nick Todorov and Siyanna Lilova seated beneath the screen introducing the speakers" },
+          { src: "/events/sofia-startup-society-002/sss-5954.jpg", alt: "Siyanna Lilova speaking beside a camera and the screen crediting Qoax for the stream" },
+          { src: "/events/sofia-startup-society-002/sss-6118.jpg", alt: "Nick Todorov speaking into a handheld microphone" },
+          { src: "/events/sofia-startup-society-002/sss-5804.jpg", alt: "Rows of people in the audience looking towards the stage" },
+          { src: "/events/sofia-startup-society-002/sss-5823.jpg", alt: "An audience member in a white shirt smiles as he listens" },
+          { src: "/events/sofia-startup-society-002/sss-6168.jpg", alt: "A woman in a tan jacket asks a question from the audience" },
+          { src: "/events/sofia-startup-society-002/sss-6174.jpg", alt: "A woman in a checked jacket speaks into the audience microphone" },
+          { src: "/events/sofia-startup-society-002/sss-6185.jpg", alt: "An audience member in glasses gestures as he takes the microphone" },
+          { src: "/events/sofia-startup-society-002/sss-5826.jpg", alt: "Siyanna Lilova listens as a man with tied-back hair sits beside the camera behind her" },
+          startupSocietyCamera,
+          { src: "/events/sofia-startup-society-002/sss-6156.jpg", alt: "A crew member in headphones watches the monitor at the production desk" },
+          { src: "/events/sofia-startup-society-002/sss-6147.jpg", alt: "A man in a black hoodie listens through an earpiece with his hands clasped under his chin" },
+        ],
+        links: [["Event programme on Luma", "https://luma.com/rfzb1qz5"]],
+        contactCopy: {
+          heading: "Planning a live broadcast?",
+          description: "Tell us about your venue, your speakers and how you want the audience to take part.",
+          label: "Talk to Qoax",
+        },
+      },
       {
         id: "mice-at-the-opera-2026",
         title: "Мишките отиват на опера",
@@ -142,11 +214,11 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         "title": "System Society Bulgaria",
         "subtitle": "A community for systems programming and AI",
         "summary": "System Society Bulgaria brings engineers and researchers together around systems programming and AI. Founded by Dimitar Anastasov, the community hosts meetings with support and live broadcast production from Qoax Community.",
-        "year": "Dates to be announced",
+        "year": "Monthly meetings",
         "state": "growing",
         "kind": "community",
         "priority": 5,
-        "signal": "In preparation",
+        "signal": "Meetup series",
         "mark": "SS",
         "href": "https://systemsociety.qo.ax/",
         "image": "/events/system-society-bulgaria/identity.svg",
@@ -175,7 +247,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
           ]
         ],
         "detail": "Dimitar Anastasov founded System Society Bulgaria as a community for engineers, researchers, founders and students with practical experience. The community organizes meetings connecting systems fundamentals with new ideas in AI. Qoax Community supports the initiative and will produce the live broadcasts.",
-        "notice": "The first meeting’s date and venue will be announced in Luma. The livestream link and platform have not been announced.",
+        "notice": "Check the public Luma calendar for meeting dates, venues and registration.",
         "story": [
           {
             "title": "An evening at System Society",
@@ -640,22 +712,13 @@ export const achievementBranches: AchievementBranch[] = achievementBranchDefinit
     image: achievement.image ? siteAsset(achievement.image) : undefined,
     logo: achievement.logo ? siteAsset(achievement.logo) : undefined,
     gallery: achievement.gallery?.map((item) => ({ ...item, src: siteAsset(item.src) })),
+    homepagePhotos: achievement.homepagePhotos?.map((item) => ({ ...item, src: siteAsset(item.src) })),
   })),
 }));
 
 export const allAchievements = achievementBranches.flatMap((branch) =>
   branch.achievements.map((achievement) => ({ ...achievement, branch: branch.shortTitle })),
 );
-
-/** Events with a date in the future first (soonest first), then announced events without a confirmed date. */
-export function upcomingEvents(now = new Date()) {
-  const events = allAchievements.filter((a) => a.kind === "event" && a.state !== "unlocked");
-  const dated = events
-    .filter((a) => a.startsAt && new Date(a.startsAt).getTime() > now.getTime() - 3 * 24 * 3600 * 1000)
-    .sort((a, b) => new Date(a.startsAt!).getTime() - new Date(b.startsAt!).getTime());
-  const undated = events.filter((a) => !a.startsAt);
-  return [...dated, ...undated];
-}
 
 export function isUpcoming(achievement: Pick<Achievement, "kind" | "startsAt">, now = new Date()) {
   return achievement.kind === "event" && !!achievement.startsAt && new Date(achievement.startsAt).getTime() > now.getTime();

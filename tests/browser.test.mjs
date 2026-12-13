@@ -5,6 +5,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { chromium, firefox } from "playwright-core";
+import { checkPhotoViewer } from "./check-photo-viewer.mjs";
 
 const root = fileURLToPath(new URL("../out/", import.meta.url));
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".json": "application/json" };
@@ -104,6 +105,7 @@ test("project imagery preserves whole logos and source compositions on desktop a
         if (result.hero.kind === "image") assert.ok(Math.abs(result.hero.frameRatio - result.hero.sourceRatio) < .02, `${route}: space is reserved at the source aspect ratio`);
       }
       assert.ok(result.galleryFits.every((fit) => fit === "contain"), `${route}: gallery framing keeps the entire photograph`);
+      if (route === "/projects/sofia-startup-society-002/") await checkPhotoViewer(page);
     }
     await page.close();
   }
@@ -260,7 +262,7 @@ test("partner logos loop left seamlessly, pause and remain reachable with reduce
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => document.activeElement?.blur());
   assert.equal(await track.evaluate((el) => el.getAnimations().length), 0);
-  assert.equal(await section.getByRole("button").count(), 0, "no motion control is exposed when motion is disabled");
+  assert.equal(await section.getByRole("button", { name: /logo animation/ }).count(), 0, "no motion control is exposed when motion is disabled");
   const reachable = await track.evaluate((el) => {
     const viewport = el.parentElement;
     viewport.scrollLeft = viewport.scrollWidth;
@@ -269,6 +271,11 @@ test("partner logos loop left seamlessly, pause and remain reachable with reduce
     return last.right <= bounds.right + 1 && last.left >= bounds.left && document.documentElement.scrollWidth <= innerWidth;
   });
   assert.ok(reachable, "the final logo is reachable without horizontal page overflow");
+  await section.getByRole("button", { name: /View all/ }).click();
+  assert.equal(await section.locator("ul").count(), 1);
+  assert.equal(await section.locator("li").count(), 12);
+  assert.equal(await section.getByText("Sensory Theatre Sofia", { exact: true }).count(), 1);
+  await section.getByRole("button", { name: "Collapse" }).click();
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await phone.goto(origin);
   await phone.getByRole("button", { name: "Reject analytics", exact: true }).click();
@@ -297,32 +304,33 @@ test("a refreshed playlist reveals three videos at a time and keeps keyboard foc
   const { server, origin } = await serve();
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const snapshot = JSON.parse(await readFile(new URL("../public/data/youtube-playlist.json", import.meta.url), "utf8"));
-  const videos = [...snapshot.videos];
-  for (let index = 0; index < 5; index++) {
+  const videos = [];
+  for (let index = 0; index < 4; index++) {
     const id = `fixture000${index}`;
-    videos.push({ ...snapshot.videos[0], id, title: `Older broadcast ${index + 1}`, published: "2026-10-01T00:00:00Z", thumbnail: `/streams/thumbs/${id}.jpg` });
+    videos.push({ id, title: `Test broadcast ${index + 1}`, published: index ? "2026-10-01T00:00:00Z" : "2099-01-01T00:00:00Z", thumbnail: `/streams/thumbs/${id}.jpg` });
   }
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.route("**/data/youtube-playlist.json", (route) => route.fulfill({ json: { ...snapshot, videos } }));
-  const image = await readFile(new URL(`../public${snapshot.videos[0].thumbnail}`, import.meta.url));
+  const image = await readFile(new URL("../public/events/mice-at-the-opera-2026/recording.jpg", import.meta.url));
   await page.route("**/streams/thumbs/fixture*.jpg", (route) => route.fulfill({ body: image, contentType: "image/jpeg" }));
   const external = [];
   page.on("request", (request) => { if (/youtube|ytimg|google/.test(new URL(request.url()).hostname)) external.push(request.url()); });
   await page.goto(origin);
   const section = page.locator("#streams");
-  await section.getByRole("status").filter({ hasText: "Showing 3 of 8 videos" }).waitFor();
+  await section.getByText("Test broadcast 1", { exact: true }).waitFor();
+  const total = Number((await section.getByRole("status").innerText()).match(/^Showing 3 of (\d+) videos$/)?.[1]);
+  assert.ok(total >= videos.length + 2);
+  const more = section.getByRole("button", { name: "Show more", exact: true });
   assert.equal(await section.locator("li").count(), 3);
-  await section.getByRole("button", { name: "Show more", exact: true }).click();
-  await section.getByRole("status").filter({ hasText: "Showing 6 of 8 videos" }).waitFor();
-  assert.equal(await section.locator("li").count(), 6);
-  await page.waitForFunction(() => document.querySelectorAll("#streams li a")[3] === document.activeElement);
-  assert.equal(await section.locator("li a").nth(3).evaluate((el) => el === document.activeElement), true);
-  await section.getByRole("button", { name: "Show more", exact: true }).click();
-  await section.getByRole("status").filter({ hasText: "Showing 8 of 8 videos" }).waitFor();
-  assert.equal(await section.locator("li").count(), 8);
-  assert.equal(await section.getByRole("button", { name: "Show more", exact: true }).count(), 0);
-  await page.waitForFunction(() => document.querySelectorAll("#streams li a")[6] === document.activeElement);
-  assert.equal(await section.locator("li a").nth(6).evaluate((el) => el === document.activeElement), true);
+  for (let shown = 3; shown < total; shown += 3) {
+    await more.click();
+    await page.waitForFunction((index) => document.querySelectorAll("#streams li a")[index] === document.activeElement, shown);
+    assert.equal(await section.locator("li").count(), Math.min(shown + 3, total));
+  }
+  assert.equal(await more.count(), 0);
+  assert.equal(await section.locator('a[href$="watch?v=VhvmIfzI9TQ"]').count(), 1);
+  assert.equal(await section.locator('a[href$="watch?v=ivLpB4m1EI0"]').count(), 1);
+  assert.equal(await section.locator('a[href*="fixture"]').count(), videos.length);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.deepEqual(external, [], "playlist UI never contacts YouTube or Google before a click");
 });
@@ -333,15 +341,17 @@ test("playlist refresh errors and responses from another playlist retain the ren
   t.after(() => browser.close());
   const { server, origin } = await serve();
   t.after(() => new Promise((resolve) => server.close(resolve)));
-  const snapshot = JSON.parse(await readFile(new URL("../public/data/youtube-playlist.json", import.meta.url), "utf8"));
-  for (const response of [{ status: 503, body: "Unavailable" }, { json: { ...snapshot, playlistId: "another-playlist", videos: [] } }]) {
+  const home = await readFile(join(root, "index.html"), "utf8");
+  const initialLinks = [...home.split('id="streams"')[1].split("</section>")[0].matchAll(/href="(https:\/\/www\.youtube\.com\/watch\?[^"]+)"/g)]
+    .map(([, link]) => link.replaceAll("&amp;", "&"));
+  for (const response of [{ status: 503, body: "Unavailable" }, { json: { playlistId: "another-playlist", videos: [] } }]) {
     const page = await browser.newPage();
     await page.route("**/data/youtube-playlist.json", (route) => route.fulfill(response));
     const finished = page.waitForResponse("**/data/youtube-playlist.json");
     await page.goto(origin);
     await finished;
     assert.equal(await page.locator("#streams li").count(), 3);
-    assert.equal(await page.locator("#streams li h3").first().textContent(), snapshot.videos[0].title);
+    assert.deepEqual(await page.locator("#streams li a").evaluateAll((links) => links.map((link) => link.href)), initialLinks);
     await page.close();
   }
 });

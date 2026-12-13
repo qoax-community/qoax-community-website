@@ -74,6 +74,7 @@ export type Post = {
   featured?: boolean;
   /** Slug of the related record under /projects/. */
   record?: string;
+  showRecordImage?: boolean;
   /** External link shown in the sidebar. */
   externalUrl?: string;
   /** Cover image used for link previews (Open Graph). Path under /public, e.g. /journal/my-post.jpg. */
@@ -155,6 +156,7 @@ function toPost(raw: RawJournalPost): Post {
     updated,
     featured: raw.frontmatter.featured === true,
     record: optionalString(raw, "record"),
+    showRecordImage: raw.frontmatter.showRecordImage === true,
     externalUrl: optionalString(raw, "externalUrl"),
     image: coverImage(raw),
     pull: pull ? { text: pull, source: optionalString(raw, "pullSource") ?? "" } : undefined,

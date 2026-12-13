@@ -1,35 +1,24 @@
 import Link from "next/link";
-import { archiveEntries, getArchiveEntry } from "./archive-data";
-import { upcomingEvents } from "./archive-tree-data";
+import { nonprofitEntries } from "./archive-data";
+import { calendarMonths, eventLists, eventPhotos, withMeetings } from "./event-lists";
+import meetings from "../public/data/system-society.json";
 import { sortedPosts } from "./blog-data";
 import { Btn, PostCard, RecordRow, SecHead, Shell } from "./editorial";
-import { PhotoStagger, type StaggerPhoto } from "./photo-stagger";
+import { PhotoStagger } from "./photo-stagger";
 import { StreamsSection } from "./streams-section";
 import { HomeIntro } from "./home-intro";
+import { EventCalendar } from "./event-calendar";
+import { WhatWeDo } from "./what-we-do";
 import { PartnersSection } from "./partners-section";
 import { CommunityContact, SchoolNetwork } from "./community-section";
 import ed from "./editorial.module.css";
 
 export default function Home() {
-  const upcoming = upcomingEvents()
-    .map((event) => archiveEntries.find((entry) => entry.id === event.id))
-    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+  const { dated, undated, past } = eventLists(nonprofitEntries);
+  const upcoming = withMeetings(dated, meetings);
+  const communities = nonprofitEntries.filter((entry) => entry.kind === "community");
+  const { photos, galleries } = eventPhotos(past);
   const recentPosts = sortedPosts.slice(0, 3);
-  const hackathon = getArchiveEntry("atanasoff48");
-  const gameJam = getArchiveEntry("fmi-game-jam");
-  const sofiaJam = getArchiveEntry("sofia-game-jam-2026");
-  const spaceApps = getArchiveEntry("nasa-space-apps-2026");
-  const photos = bandPhotos([
-    [sofiaJam, "sgj-teams"],
-    [spaceApps, "nasa-winners"],
-    [hackathon, "atanasoff48-199"],
-    [gameJam, "gamejam-594"],
-    [sofiaJam, "sgj-host"],
-    [spaceApps, "nasa-team"],
-    [hackathon, "atanasoff48-203"],
-    [sofiaJam, "sgj-arcade"],
-    [gameJam, "gamejam-34"],
-  ]);
 
   return (
     <Shell>
@@ -44,28 +33,41 @@ export default function Home() {
             compact
             action={<Btn href="/events" variant="ghost" small>All events</Btn>}
           />
-          <div className={ed.rows}>
-            {upcoming.slice(0, 4).map((entry) => <RecordRow entry={entry} compact key={entry.slug} />)}
-          </div>
+          <EventCalendar months={calendarMonths(upcoming)} />
+          {undated.length > 0 && (
+            <div className={ed.rows}>
+              {undated.map((entry) => <RecordRow entry={entry} compact key={entry.slug} />)}
+            </div>
+          )}
+          {!upcoming.length && !undated.length && <p className={ed.empty}>No upcoming events announced yet.</p>}
+          {communities.length > 0 && (
+            <div className={ed.meetupLinks}>
+              Community meetups
+              {communities.map((entry) => <Link key={entry.slug} href={`/projects/${entry.slug}`}>{entry.title}</Link>)}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Photo band from the autumn 2026 events */}
-      <PhotoStagger
-        id="photos-title"
-        words={["Build,", "play", "&", "present"]}
-        photos={photos}
-        credit={
-          <>
-            From <Link href={`/projects/${hackathon?.slug ?? "atanasoff48"}`}>Atanasoff48</Link> and the{" "}
-            <Link href={`/projects/${gameJam?.slug ?? "fmi-game-jam"}`}>SUGAMING Game Jam</Link> in October, and{" "}
-            <Link href={`/projects/${spaceApps?.slug ?? "nasa-space-apps-2026"}`}>NASA Space Apps Challenge Sofia</Link> and{" "}
-            <Link href={`/projects/${sofiaJam?.slug ?? "sofia-game-jam-2026"}`}>Sofia Game Jam</Link> in November 2026.
-            Photos of Atanasoff48 by SPGE John Atanasoff and of Sofia Game Jam by Radislav Gachevski. Space Apps day 2 photos by Emilia Tomova.
-          </>
-        }
-        action={<Btn href="/events" variant="light">All events</Btn>}
-      />
+      <WhatWeDo />
+
+      {photos.length > 0 && (
+        <PhotoStagger
+          id="photos-title"
+          words={["In", "the", "room"]}
+          photos={photos}
+          credit={galleries.map((entry) => {
+            const credit = entry.galleryCredit ?? entry.imageCredit?.replace(/^Photo:/, "Photos by");
+            return (
+              <span className={ed.gallerySource} key={entry.slug}>
+                <Link href={`/projects/${entry.slug}`}>{entry.title}</Link>
+                {credit && ` - ${credit}`}
+              </span>
+            );
+          })}
+          action={<Btn href="/events" variant="light">All events</Btn>}
+        />
+      )}
 
       <StreamsSection />
 
@@ -99,15 +101,4 @@ export default function Home() {
       <CommunityContact />
     </Shell>
   );
-}
-
-type GalleryEntry = ReturnType<typeof getArchiveEntry>;
-
-/** Picks named photos from event galleries, skipping any that are missing. */
-function bandPhotos(picks: [GalleryEntry, string][]): StaggerPhoto[] {
-  return picks.flatMap(([entry, name]) => {
-    const image = entry?.gallery?.find((item) => item.src.endsWith(`/${name}.jpg`));
-    if (!entry || !image) return [];
-    return [{ src: image.src, alt: image.alt, event: entry.title, href: `/projects/${entry.slug}` }];
-  });
 }

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "../../seo";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button, CONTACT_EMAIL, EntryVisual, SiteFooter, SiteHeader } from "../../components";
-import { archiveEntries, getArchiveEntry } from "../../archive-data";
+import { archiveEntries, getArchiveEntry, recordPhotos } from "../../archive-data";
+import { PhotoGallery, PhotoLink, PhotoViewer } from "../../photo-viewer";
 import { kindLabels, streamFor } from "../../archive-tree-data";
 import styles from "../../site.module.css";
 
@@ -115,6 +115,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <span aria-current="page">{entry.title}</span>
           </nav>
 
+          <PhotoViewer photos={recordPhotos(entry)}>
           <article>
             <header className={styles.projectHero}>
               <div>
@@ -140,7 +141,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {(entry.image || entry.logo) && (
                 <figure className={styles.projectFigure}>
                   <div className={styles.projectVisual} data-project-visual={entry.image ? "image" : "logo"} style={entry.imageAspectRatio ? { aspectRatio: entry.imageAspectRatio } : undefined}>
-                    <EntryVisual entry={entry} priority sizes="(max-width: 960px) 100vw, 45vw" alt={entry.image ? entry.imageAlt ?? entry.gallery?.find((image) => image.src === entry.image)?.alt ?? entry.title : `${entry.partner ?? entry.title} logo`} />
+                    <PhotoLink src={entry.image}>
+                      <EntryVisual entry={entry} priority sizes="(max-width: 960px) 100vw, 45vw" alt={entry.image ? entry.imageAlt ?? entry.gallery?.find((image) => image.src === entry.image)?.alt ?? entry.title : `${entry.partner ?? entry.title} logo`} />
+                    </PhotoLink>
                   </div>
                   {entry.imageCredit && <figcaption className={styles.photoCredit}>{entry.imageCredit}</figcaption>}
                 </figure>
@@ -188,16 +191,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 )}
 
                 {entry.gallery && (
-                  <section className={styles.storySection} style={{ marginTop: "clamp(28px, 3vw, 40px)" }} aria-label="Gallery">
+                  <section id="photos" className={styles.storySection} style={{ marginTop: "clamp(28px, 3vw, 40px)" }} aria-label="Gallery">
                     <h3>In pictures</h3>
-                    <div className={styles.gallery}>
-                      {entry.gallery.map((image) => (
-                        <figure key={image.src}>
-                          <div style={image.aspectRatio ? { aspectRatio: image.aspectRatio } : undefined}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 720px) 100vw, 400px" /></div>
-                          {image.caption && <figcaption>{image.caption}</figcaption>}
-                        </figure>
-                      ))}
-                    </div>
+                    <PhotoGallery images={entry.gallery} />
                     {galleryCredit && <p className={styles.photoCredit}>{galleryCredit}</p>}
                   </section>
                 )}
@@ -261,6 +257,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </aside>
             </div>
           </article>
+          </PhotoViewer>
         </div>
 
         <section className={`${styles.sectionTight} ${styles.band}`} aria-labelledby="related-heading">

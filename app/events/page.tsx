@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "../seo";
-import { archiveEntries, nonprofitEntries } from "../archive-data";
-import { upcomingEvents } from "../archive-tree-data";
+import { nonprofitEntries } from "../archive-data";
+import { calendarMonths, eventLists, withMeetings } from "../event-lists";
+import meetings from "../../public/data/system-society.json";
+import { EventCalendar } from "../event-calendar";
 import { Cta, PageHead, RecordRow, SecHead, Shell } from "../editorial";
 import ed from "../editorial.module.css";
 
@@ -14,13 +16,8 @@ export const metadata: Metadata = {
 };
 
 export default function EventsPage() {
-  const upcoming = upcomingEvents()
-    .map((event) => archiveEntries.find((entry) => entry.id === event.id))
-    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
-  const dated = upcoming.filter((entry) => entry.startsAt);
-  const undated = upcoming.filter((entry) => !entry.startsAt);
-  const upcomingIds = new Set(upcoming.map((entry) => entry.id));
-  const past = nonprofitEntries.filter((entry) => entry.kind === "event" && !upcomingIds.has(entry.id));
+  const { dated, undated, past } = eventLists(nonprofitEntries);
+  const upcoming = withMeetings(dated, meetings);
   const programmes = nonprofitEntries.filter((entry) => entry.kind === "programme");
   const communities = nonprofitEntries.filter((entry) => entry.kind === "community");
 
@@ -41,8 +38,8 @@ export default function EventsPage() {
       <section className={ed.sec} aria-labelledby="dated-title" id="confirmed">
         <div className={ed.wrap}>
           <SecHead id="dated-title" title="Confirmed dates" />
-          {dated.length > 0 ? (
-            <div className={ed.rows}>{dated.map((entry) => <RecordRow entry={entry} key={entry.slug} />)}</div>
+          {upcoming.length > 0 ? (
+            <EventCalendar months={calendarMonths(upcoming, true)} />
           ) : (
             <p className={ed.empty}>No dated events right now. New dates are announced here first.</p>
           )}

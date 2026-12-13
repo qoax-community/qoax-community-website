@@ -15,6 +15,7 @@ appears on the journal index, the home page, the RSS feed, and the sitemap.
 | `author` | `emil-momchev`, `angel-penchev`, `ema-komitova`, `qoax-community` (see `app/blog-data.ts`) |
 | `published`, `updated` | `YYYY-MM-DD` |
 | `record` | slug of a page under `/projects/`, for example `atanasoff48` |
+| `showRecordImage` | `true` shows the linked record’s cover photo and credit after the first section |
 | `featured` | `true` to pin the post at the top of the journal |
 | `image` | cover shown when the link is shared (Discord, Viber, LinkedIn): a `.jpg`, `.png`, or `.webp` under `public/`, for example `/journal/atanasoff48-2026.jpg`. Ideal size 1200×630. Without it the post uses the image of its `record`, then the site card. |
 

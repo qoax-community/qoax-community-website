@@ -8,6 +8,7 @@ import ed from "./editorial.module.css";
 export type StaggerPhoto = {
   src: string;
   alt: string;
+  squarePosition?: string;
   /** Event the photo was taken at, shown on hover and used as the link label. */
   event: string;
   href: string;
@@ -108,7 +109,7 @@ export function PhotoStagger({ id, words, photos, credit, action }: PhotoStagger
                 style={{ "--i": index % 3 } as CSSProperties}
               >
                 <span className={ed.staggerMedia} data-drift="">
-                  <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 50vw, 420px" />
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 50vw, 420px" style={{ objectPosition: photo.squarePosition }} />
                 </span>
                 <span className={ed.staggerLabel}>{photo.event}</span>
               </Link>

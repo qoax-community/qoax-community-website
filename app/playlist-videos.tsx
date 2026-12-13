@@ -3,15 +3,10 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { siteAsset } from "./site-path";
+import { MoreChevron } from "./action-icons";
+import { mergeRecordings, type EventRecording, type PlaylistVideo } from "./recordings";
 import ed from "./editorial.module.css";
 import styles from "./playlist-videos.module.css";
-
-export type PlaylistVideo = {
-  id: string;
-  title: string;
-  published: string;
-  thumbnail: string;
-};
 
 const PAGE_SIZE = 3;
 
@@ -25,8 +20,15 @@ function isSnapshot(value: unknown, playlistId: string): value is { videos: Play
   });
 }
 
-export function PlaylistVideos({ playlistId, videos: initialVideos }: { playlistId: string; videos: PlaylistVideo[] }) {
-  const [videos, setVideos] = useState(initialVideos);
+export function PlaylistVideos({ playlistId, videos: initialVideos, recordings }: {
+  playlistId: string;
+  videos: PlaylistVideo[];
+  recordings: EventRecording[];
+}) {
+  const [playlist, setPlaylist] = useState(initialVideos);
+  const videos = mergeRecordings(playlist.map((video) => ({
+    ...video, thumbnail: siteAsset(video.thumbnail),
+  })), recordings);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const listId = useId();
   const list = useRef<HTMLUListElement>(null);
@@ -41,7 +43,7 @@ export function PlaylistVideos({ playlistId, videos: initialVideos }: { playlist
         const response = await fetch(siteAsset("/data/youtube-playlist.json"), { cache: "no-store", signal: controller.signal });
         if (!response.ok) return;
         const snapshot: unknown = await response.json();
-        if (isSnapshot(snapshot, playlistId)) setVideos(snapshot.videos);
+        if (isSnapshot(snapshot, playlistId)) setPlaylist(snapshot.videos);
       } catch {
         // Offline or an interrupted refresh: keep the rendered, working list.
       }
@@ -69,18 +71,18 @@ export function PlaylistVideos({ playlistId, videos: initialVideos }: { playlist
       {videos.length > 0 ? (
         <>
           <ul className={styles.grid} id={listId} ref={list}>
-            {videos.slice(0, visible).map((video) => (
-              <li key={video.id}>
-                <a className={styles.card} href={`https://www.youtube.com/watch?v=${video.id}&list=${playlistId}`} target="_blank" rel="noreferrer">
+            {videos.slice(0, visible).map((video, index) => (
+              <li key={video.id} className={index >= PAGE_SIZE ? ed.revealed : undefined}>
+                <a className={styles.card} href={`https://www.youtube.com/watch?v=${video.id}${video.inPlaylist ? `&list=${playlistId}` : ""}`} target="_blank" rel="noreferrer">
                   <div className={styles.picture}>
-                    <Image src={siteAsset(video.thumbnail)} alt="" width={480} height={360} sizes="(max-width: 720px) 100vw, (max-width: 960px) 50vw, 400px" />
+                    <Image src={video.thumbnail ?? siteAsset("/og-2026-11-10.png")} alt="" fill sizes="(max-width: 720px) 100vw, (max-width: 960px) 50vw, 400px" />
                     <span className={styles.play} aria-hidden="true">
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
                     </span>
                   </div>
                   <div className={styles.caption}>
                     <h3>{video.title}</h3>
-                    <time dateTime={video.published}>{new Date(video.published).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}</time>
+                    {video.published && <time dateTime={video.published}>{new Date(video.published).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: video.inPlaylist ? "UTC" : "Europe/Sofia" })}</time>}
                   </div>
                 </a>
               </li>
@@ -88,10 +90,14 @@ export function PlaylistVideos({ playlistId, videos: initialVideos }: { playlist
           </ul>
           <div className={styles.more}>
             <p role="status" aria-live="polite" aria-atomic="true">Showing {Math.min(visible, videos.length)} of {videos.length} videos</p>
-            {visible < videos.length && <button type="button" className={ed.btnGhost} onClick={showMore} aria-controls={listId}>Show more</button>}
+            {visible < videos.length && (
+              <button type="button" className={ed.btnGhost} onClick={showMore} aria-controls={listId}>
+                Show more <MoreChevron />
+              </button>
+            )}
           </div>
         </>
-      ) : <p className={styles.empty}>New videos will appear here when they are added to the playlist.</p>}
+      ) : <p className={styles.empty}>New recordings will appear here.</p>}
     </>
   );
 }

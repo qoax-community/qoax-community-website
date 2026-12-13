@@ -67,6 +67,62 @@ test("exports the Qoax Community home and index", async () => {
   assert.match(home, /aria-current="page"/);
 });
 
+test("the homepage links to the current event archive and its galleries", async () => {
+  const [home, events] = await Promise.all([render(), render("/events/")]);
+  function links(html, title) {
+    const section = html.split(`aria-labelledby="${title}-title"`)[1]?.split("</section>")[0] ?? "";
+    return [...section.matchAll(/href="(\/projects\/[^"]+)"/g)].map((match) => match[1]);
+  }
+  const past = links(events, "past");
+  assert.ok(past.length);
+  assert.doesNotMatch(home, /id="recent"|Recent events/);
+  assert.match(home, /id="what-we-do"/);
+  const services = home.split('id="what-we-do"')[1].split("</section>")[0];
+  assert.deepEqual([...services.matchAll(/<h3>([^<]+)<\/h3>/g)].map((match) => match[1]),
+    ["Academy", "Events", "Photography", "Filming and Streaming"]);
+  assert.deepEqual([...services.matchAll(/href="([^"]+)"/g)].map((match) => match[1]),
+    ["https://qoax.academy/", "/events/", "#photos-title", "#streams"]);
+  const months = (html) => [...html.matchAll(/role="group" aria-label="([A-Z][a-z]+ \d{4})"/g)].map((match) => match[1]);
+  assert.deepEqual(months(home), months(events));
+  if (links(events, "dated").length) assert.ok(months(home).length > 0);
+  assert.deepEqual(links(home, "upcoming"), [
+    ...links(events, "dated"), ...links(events, "undated"), ...links(events, "communities"),
+  ]);
+  const galleryPages = [];
+  for (const path of past) {
+    if ((await render(path)).includes('aria-label="Gallery"')) galleryPages.push(path);
+  }
+  assert.deepEqual([...new Set(links(home, "photos"))], galleryPages.slice(0, 4));
+});
+
+test("exports the Sofia Startup Society production, photos and journal link", async () => {
+  const slug = "sofia-startup-society-002";
+  const page = await render(`/projects/${slug}/`);
+  const article = await render(`/blog/${slug}/`);
+  assert.match(page, /Qoax produced the live broadcast/);
+  assert.match(page, /"startDate":"2026-12-10"/);
+  assert.match(page, /VhvmIfzI9TQ"[^>]*data-stream-link/);
+  assert.match(page, /id="photos"/);
+  assert.ok(article.includes(`href="/projects/${slug}/#photos"`));
+  for (const html of [page, article]) {
+    assert.match(html, /Photo: Radislav Gachevski/);
+    assert.match(html, /<meta property="og:image" content="https:\/\/qo\.ax\/events\/sofia-startup-society-002\/sss-5882\.jpg"/);
+    assert.match(html, /<img [^>]+sss-5882\.jpg/);
+  }
+  const gallery = page.split('id="photos"')[1].split("</section>")[0];
+  assert.match(gallery, /Photos: Radislav Gachevski/);
+  assert.match(gallery, /sss-5826\.jpg/);
+  assert.doesNotMatch(page, /sss-6112\.jpg/);
+  const photos = [...gallery.matchAll(/<img [^>]*alt="[^"]+"[^>]*src="(\/events\/sofia-startup-society-002\/[^"]+)"/g)].map(([, src]) => src);
+  assert.ok(photos.length >= 10 && photos.length <= 15);
+  assert.equal(new Set(photos).size, photos.length);
+  assert.deepEqual(photos.slice(-3), [6146, 6156, 6147].map((id) => `/events/${slug}/sss-${id}.jpg`));
+  for (const src of photos) {
+    assert.ok(gallery.includes(`href="${src}"`), "each thumbnail links to its full photo");
+    await stat(new URL(`../out${src}`, import.meta.url));
+  }
+});
+
 test("exports the journal with its first Markdown posts", async () => {
   const [home, journal, feed, schools] = await Promise.all([
     render("/"),
@@ -93,7 +149,10 @@ test("exports the journal with its first Markdown posts", async () => {
 
   assert.match(feed, /<rss version="2\.0"/);
   assert.match(feed, /<link>https:\/\/qo\.ax\/blog\/<\/link>/);
-  assert.equal((feed.match(/<item>/g) ?? []).length, 3);
+  const routes = await readdir(new URL("../out/blog/", import.meta.url), { withFileTypes: true });
+  const articles = routes.filter((entry) => entry.isDirectory() && /^[a-z0-9-]+$/.test(entry.name));
+  assert.equal((feed.match(/<item>/g) ?? []).length, articles.length);
+  for (const entry of articles) assert.ok(feed.includes(`<link>https://qo.ax/blog/${entry.name}/</link>`));
 
   // Posts are articles with one H1; the placeholder route is gone and the 404 stays out of search.
   const post = await render("/blog/sugaming-jam-2026/");
@@ -112,7 +171,7 @@ test("exports the journal with its first Markdown posts", async () => {
     assert.match(html, /8th School Vasil Levski logo/);
     assert.match(html, /Qoax Academy classes/);
   }
-  assert.doesNotMatch(home, /href="https:\/\/qoax\.academy/);
+  assert.match(home, /href="https:\/\/qoax\.academy\/"/);
   assert.match(schools, /href="https:\/\/qoax\.academy\/schools\/"[^>]*>qoax\.academy\/schools(<!-- -->)? ↗<\/a>/);
   assert.doesNotMatch(home, /"subOrganization"/);
   assert.match(schools, /Schools we/);
@@ -422,9 +481,20 @@ test("exports real playlist videos and local thumbnails without loading an embed
   assert.match(home, /id="streams-title"/);
   assert.ok(home.includes(`https://www.youtube.com/playlist?list=${snapshot.playlistId}`));
   assert.doesNotMatch(home, /<iframe\b|src="https:\/\/(?:i\.ytimg|www\.youtube)/);
-  for (const video of snapshot.videos.slice(0, 3)) {
-    assert.ok(home.includes(`watch?v=${video.id}&amp;list=${snapshot.playlistId}`));
+  const streams = home.split('id="streams"')[1].split("</section>")[0];
+  const links = [...streams.matchAll(/href="https:\/\/www\.youtube\.com\/watch\?v=([^"]+)"/g)].map(([, link]) => link);
+  assert.equal(links.length, 3);
+  assert.equal(new Set(links.map((link) => link.split("&")[0])).size, 3);
+  for (const link of links) {
+    const id = link.split("&")[0];
+    const inPlaylist = snapshot.videos.some((video) => video.id === id);
+    assert.equal(link, inPlaylist ? `${id}&amp;list=${snapshot.playlistId}` : id);
+  }
+  for (const video of snapshot.videos) {
     await assert.doesNotReject(stat(new URL(`../out${video.thumbnail}`, import.meta.url)));
+  }
+  for (const [, path] of streams.matchAll(/<img [^>]*src="([^"]+)"/g)) {
+    await stat(new URL(`../out${path}`, import.meta.url));
   }
 });
 

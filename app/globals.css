@@ -157,6 +157,11 @@ time { font-variant-numeric: tabular-nums; }
 
 .skip-link:focus { transform: translateY(0); }
 
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: openDialog 180ms ease-out; }
+}
+@keyframes openDialog { from { opacity: 0; scale: .985; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -169,8 +174,6 @@ time { font-variant-numeric: tabular-nums; }
 
 ::selection { color: var(--ink); background: var(--amber-100); }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-a { text-underline-offset: 3px; }
-a:hover { text-decoration-color: var(--amber); }
 
 h1 { font-weight: 650; letter-spacing: -0.025em; }
 h2, h3 { font-weight: 650; letter-spacing: -0.012em; }
@@ -180,7 +183,7 @@ h2, h3 { font-weight: 650; letter-spacing: -0.012em; }
 @media print {
   body > div > header, body > div > footer, nav, .skip-link { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
-  a { color: #000; text-decoration: underline; }
+  a { color: #000; }
   main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; }
   img { max-width: 60% !important; }
   h1, h2, h3 { break-after: avoid; }

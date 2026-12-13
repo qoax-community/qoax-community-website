@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { legalEntity } from "./legal-data";
+import { ActionArrow } from "./action-icons";
 import ed from "./editorial.module.css";
 import styles from "./contact-form.module.css";
 
@@ -32,7 +33,7 @@ export function ContactForm({ className, label = "Contact us" }: { className?: s
 
   return (
     <>
-      <button type="button" className={className} onClick={() => dialog.current?.showModal()}><span>{label}</span><span aria-hidden="true">→</span></button>
+      <button type="button" className={className} onClick={() => dialog.current?.showModal()}><span>{label}</span><ActionArrow /></button>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`}>
         <div className={styles.heading}>
           <h2 id={`${id}-title`}>Contact Qoax</h2>
@@ -48,7 +49,7 @@ export function ContactForm({ className, label = "Contact us" }: { className?: s
           </div>
           <label htmlFor={`${id}-message`}>How can we help?<textarea id={`${id}-message`} name="message" required rows={5} maxLength={5000} value={message} onChange={(event) => { setMessage(event.target.value); setCopyState("idle"); event.target.setCustomValidity(event.target.value && !event.target.value.trim() ? "Please write a message." : ""); }} /></label>
           <p className={styles.hint}>Opens a draft to {legalEntity.contactEmail} in your email app.</p>
-          <button type="submit" className={`${ed.btn} ${styles.draft}`}>Open email draft <span aria-hidden="true">→</span></button>
+          <button type="submit" className={`${ed.btn} ${styles.draft}`}>Open email draft <ActionArrow /></button>
           <a ref={draftLink} href={draft} hidden tabIndex={-1} aria-hidden="true" />
           {prepared && <div className={styles.fallback}>
             <p role="status">{copyState === "copied" ? `Message copied. Paste it into an email to ${legalEntity.contactEmail}.` : copyState === "select" ? "Select the draft below and copy it." : "If your email app didn’t open, copy the draft below."}</p>

@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 const groups: Array<{ number: string; title: React.ReactNode; copy: string; kinds: AchievementKind[] }> = [
   {
     number: "01",
-    title: "Run with students and their schools",
-    copy: "Hackathons, game jams, tournaments, and the summer internship programme.",
+    title: "Events and student programmes",
+    copy: "From school hackathons and summer internships to live broadcasts of founder meetups and performances.",
     kinds: ["event", "programme"],
   },
   {

@@ -21,7 +21,7 @@ There is no database, API, server application, Academy catalogue, or commercial 
 - Plain CSS: design tokens in `app/globals.css`, all component styles in `app/site.module.css`.
 - Fonts are downloaded at build time by `next/font` and self-hosted. Google Analytics is the optional runtime third-party integration and loads only after consent.
 - Content lives in `app/archive-tree-data.ts` (records, including events with dates, stories, and galleries), `app/data.ts` (project details), and `app/legal-data.ts` (legal documents).
-- Event pages get a live countdown from `app/countdown.tsx`; `upcomingEvents()` drives the home page hero and the events rail.
+- On each build, `app/event-lists.ts` groups published records for the homepage and Events. Both calendars group upcoming dates by month. Use `startsAt` for the local start and `calendar` for a day or range such as `["6–7", "Feb"]`. The homepage also links events awaiting dates and community meetups. Past events stay in the Events archive. Its photo grid draws up to nine photos from the four newest past galleries in gallery order. Set `galleryCredit` when the hero credit does not cover the whole gallery.
 - Event posters in `public/events/` are original SVGs.
 - Shared UI (header, footer, buttons, tags, cards, icons) lives in `app/components.tsx`.
 
@@ -85,9 +85,12 @@ removes `_ga` / `_ga_P7F0DM83L3`, and the reloaded page makes no Analytics reque
 ## YouTube streams
 
 The homepage links to the public [Hackathon & Game Jam Broadcasts playlist](https://www.youtube.com/playlist?list=PLNQyuRkW5vUw).
-It renders the newest three published videos from `public/data/youtube-playlist.json`,
-then reveals three more per “Show more” click. The playlist link always opens the full list.
-Video titles and dates come from YouTube; thumbnails are hosted locally. No YouTube
+The homepage combines `public/data/youtube-playlist.json` with direct YouTube `stream` links
+from published, completed event records at build time and on each playlist refresh.
+Recordings from partner channels appear even when they are outside the playlist.
+Each video ID appears once. Playlist entries use YouTube metadata, while recordings
+outside the playlist use the event title, date and local cover. The three newest appear
+first and each “Show more” click reveals up to three more. No YouTube
 player, cookie or third-party request is loaded before a visitor follows a link.
 
 Run `npm run sync:streams` to refresh the committed seed from YouTube's public playlist
@@ -105,9 +108,15 @@ to the tab and every 30 minutes. No YouTube API key is needed.
 On a YouTube error the workflow retains the last published snapshot, falling back to
 the repository seed if the live snapshot is unavailable. It never overwrites good data
 with an error page. An unavailable new thumbnail stops that deployment and leaves the
-existing live site intact. A genuinely empty public playlist shows an empty state and
-the YouTube button. Scheduled runs neither post comments nor send messages.
+existing live site intact. When the playlist is empty, the event recordings remain
+visible. Scheduled runs neither post comments nor send messages.
 
 ## Contact
 
 [contact@qo.ax](mailto:contact@qo.ax)
+
+## System Society Bulgaria
+
+The [public Luma calendar](https://luma.com/system-society-bulgaria) supplies forthcoming meetings to both calendars. Run `npm run sync:meetings` when adding an event. The existing Pages workflow checks on deployment and every 30 minutes. It imports the approved public listings on the first upcoming page, converts times to Europe/Sofia and excludes ended meetings. It keeps unexpired public dates on a failed refresh. If Luma changes its page format, check the workflow log and update the parser.
+
+For a permanent recap or a manually confirmed date, add a regular event with a `system-society-` slug, `startsAt` and the Luma event URL as `href`. The local page takes precedence over the feed. Keep the community record for the series itself.

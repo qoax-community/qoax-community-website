@@ -33,6 +33,15 @@ export function getArchiveEntry(slug: string) {
   return archiveEntries.find((entry) => entry.slug === slug || entry.id === slug);
 }
 
+/** Covers sometimes double as gallery photos. Show them once, retaining any caption. */
+export function recordPhotos(entry: ArchiveEntry) {
+  const gallery = entry.gallery ?? [];
+  if (!entry.image || !/\.(jpe?g|png|webp)$/i.test(entry.image)) return gallery;
+  const cover = gallery.find((photo) => photo.src === entry.image)
+    ?? { src: entry.image, alt: entry.imageAlt ?? entry.title };
+  return [cover, ...gallery.filter((photo) => photo.src !== entry.image)];
+}
+
 export function entriesForBranch(branchSlug: AchievementBranch["slug"]) {
   return archiveEntries
     .filter((entry) => entry.branch.slug === branchSlug)

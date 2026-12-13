@@ -1005,7 +1005,6 @@ a.logoCard:hover .logoCaption { opacity: 1; }
   font-weight: 600;
 }
 
-.footerMail:hover { text-decoration: underline; }
 
 .footerBrand .footerAlias {
   margin-top: 18px;
@@ -1252,7 +1251,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
   overflow: hidden;
 }
 
-.projectVisual > img { object-fit: contain; }
+.projectVisual[data-project-visual="image"] img { object-fit: contain; }
 
 .projectFigure { margin: 0; min-width: 0; }
 
@@ -1348,10 +1347,13 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 14px;
   margin-top: 16px;
+}
+@media (max-width: 720px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); }
 }
 
 .gallery figure {
@@ -1731,9 +1733,8 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 /* Keep white text on hover and tap: the global a:hover colour would otherwise win. */
 .buttonPrimary:hover { background: #33332f; color: #fff; }
 .tagAccent { color: var(--amber-900); background: var(--amber-100); }
-.legalTabs a[aria-current="page"] { color: var(--ink); background: transparent; box-shadow: inset 0 -2px 0 var(--amber); }
-.prose a, .prose a:visited { text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-.prose a:hover { text-decoration-color: var(--amber); }
+.legalTabs a[aria-current="page"] { color: var(--ink); background: var(--bg-soft); font-weight: 600; }
+.prose a, .prose a:visited { font-weight: 600; }
 
 /* Project page: plain meta line, key/value details, quiet related cards */
 .projectMeta { color: var(--muted); font-size: 14px; }
@@ -1747,13 +1748,12 @@ a.logoCard:hover .logoCaption { opacity: 1; }
 .sideLinks a span[aria-hidden] { color: var(--muted); }
 .relatedCard { gap: 6px; transition: border-color 140ms ease-out; }
 .relatedCard:hover { border-color: var(--line-strong); }
-.relatedCard:hover strong { text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: 3px; }
 .relatedKind { color: var(--muted); font-size: 13px; }
 .timelineList li strong { color: var(--ink); }
 .buttonSecondary:hover, .buttonLight:hover, .buttonGhost:hover { background: var(--bg-soft); border-color: var(--line-strong); }
 .buttonGhost { color: var(--ink); }
 .tagAccent { color: var(--amber-900); }
-.entityGrid a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); }
+.entityGrid a { color: var(--ink); }
 .listRow:hover .listArrow { background: var(--ink); }
 /* Keep at least 4 letters on each side of an automatic hyphen, so a word never breaks as "re-leased". */
 .prose p, .prose li { hyphens: auto; hyphenate-limit-chars: 8 4 4; }

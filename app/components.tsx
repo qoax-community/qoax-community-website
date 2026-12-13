@@ -44,7 +44,13 @@ function iconAttributes({ size = 18, className }: IconProps) {
 }
 
 function MenuIcon(props: IconProps) {
-  return <svg {...iconAttributes(props)}><path d="M4 7h16M4 12h16M4 17h16" /></svg>;
+  return (
+    <svg {...iconAttributes(props)}>
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+    </svg>
+  );
 }
 
 function PinIcon(props: IconProps) {
@@ -153,7 +159,7 @@ export function SiteHeader({ activeSection }: { activeSection?: "/events" | "/wo
             <MailIcon size={15} /> {CONTACT_EMAIL}
           </a>
           <details className={ed.menu}>
-            <summary className={ed.menuButton} aria-label="Open menu">
+            <summary className={ed.menuButton}>
               <MenuIcon size={18} /> Menu
             </summary>
             <nav className={ed.menuPanel} aria-label="Mobile navigation">
