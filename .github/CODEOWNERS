@@ -1,0 +1,44 @@
+# A member of @qoax-community/qoax-lead-devs reviews each change to the files
+# below. Agents load the agent files as instructions, CI runs the workflows, and
+# members' machines run the git hooks. The ruleset "Agent files need a code
+# owner" on the default branch enforces the review. A pattern without a leading
+# slash matches in every folder. Paths are case sensitive, so the common
+# spellings are listed.
+
+# Agent instructions, skills and settings
+.agents/ @qoax-community/qoax-lead-devs
+.agent/ @qoax-community/qoax-lead-devs
+.claude/ @qoax-community/qoax-lead-devs
+.codex/ @qoax-community/qoax-lead-devs
+.gemini/ @qoax-community/qoax-lead-devs
+.cursor/ @qoax-community/qoax-lead-devs
+.windsurf/ @qoax-community/qoax-lead-devs
+.vscode/ @qoax-community/qoax-lead-devs
+AGENTS.md @qoax-community/qoax-lead-devs
+agents.md @qoax-community/qoax-lead-devs
+Agents.md @qoax-community/qoax-lead-devs
+AGENTS.override.md @qoax-community/qoax-lead-devs
+CLAUDE.md @qoax-community/qoax-lead-devs
+claude.md @qoax-community/qoax-lead-devs
+Claude.md @qoax-community/qoax-lead-devs
+CLAUDE.local.md @qoax-community/qoax-lead-devs
+GEMINI.md @qoax-community/qoax-lead-devs
+gemini.md @qoax-community/qoax-lead-devs
+Gemini.md @qoax-community/qoax-lead-devs
+.mcp.json @qoax-community/qoax-lead-devs
+.cursorrules @qoax-community/qoax-lead-devs
+.windsurfrules @qoax-community/qoax-lead-devs
+.clinerules @qoax-community/qoax-lead-devs
+/.github/copilot-instructions.md @qoax-community/qoax-lead-devs
+/.github/instructions/ @qoax-community/qoax-lead-devs
+/.github/prompts/ @qoax-community/qoax-lead-devs
+/.github/agents/ @qoax-community/qoax-lead-devs
+/.github/chatmodes/ @qoax-community/qoax-lead-devs
+
+# CI and git hooks
+/.github/workflows/ @qoax-community/qoax-lead-devs
+/.github/dependabot.yml @qoax-community/qoax-lead-devs
+/.githooks/ @qoax-community/qoax-lead-devs
+
+# This file
+/.github/CODEOWNERS @qoax-community/qoax-lead-devs
