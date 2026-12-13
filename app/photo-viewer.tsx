@@ -98,7 +98,10 @@ export function PhotoViewer({ photos, children }: { photos: GalleryImage[]; chil
         className={styles.viewer}
         ref={dialog}
         aria-label="Photo viewer"
-        onClose={() => setIndex(null)}
+        onClose={(event) => {
+          // A queued close event can arrive after another photo has reopened the dialog.
+          if (!event.currentTarget.open) setIndex(null);
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}

@@ -37,6 +37,15 @@ export async function checkPhotoViewer(page) {
   await cover.focus();
   await page.keyboard.press("Enter");
   await check(1, cover);
+  // Reopen in the same task, before the browser delivers the previous close event.
+  await viewer.evaluate((dialog) => new Promise((resolve) => {
+    dialog.addEventListener("close", () => requestAnimationFrame(() => resolve()), { once: true });
+    dialog.close();
+    document.querySelector('#photos a[aria-haspopup="dialog"]').click();
+  }));
+  await check(2, links.first());
+  await page.keyboard.press("ArrowLeft");
+  await check(1, cover);
   await viewer.getByRole("button", { name: "Previous photo" }).click();
   await check(count, last);
   await viewer.getByRole("button", { name: "Close photo viewer" }).click();
