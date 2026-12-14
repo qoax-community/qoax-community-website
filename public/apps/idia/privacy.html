@@ -4,29 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>iDiA.2 privacy policy</title>
-  <meta name="description" content="Privacy information for iDiA.2 Android testing version 1.0 (6), published by Emil Momchev.">
+  <meta name="description" content="Privacy information for iDiA.2 Android testing versions, published by Emil Momchev.">
   <style>body{max-width:760px;margin:48px auto;padding:0 24px;font:18px/1.65 system-ui,sans-serif;color:#202124;background:#fff}h1,h2{line-height:1.25}h2{font-size:23px;margin-top:32px}a{color:#174ea6}small{color:#555}</style>
 </head>
 <body>
 <main>
   <h1>iDiA.2 privacy policy</h1>
-  <p><small>Updated 14 December 2026. Applies to Android testing version 1.0 (6), package com.motorcheckup.idia.poc.</small></p>
-  <p>iDiA.2 connects your phone or tablet to compatible external iDiA hardware. This testing version lets you connect to the device, view captured images and keep a local test draft.</p>
+  <p><small>Updated 14 December 2026. Applies to Android version 1.0 (9), package com.motorcheckup.idia.poc. Differences for the earlier testing version 1.0 (6) are described below.</small></p>
+  <p>iDiA.2 connects your phone or tablet to compatible external iDiA hardware. You can capture test-strip images, save tests on your device and, with an authorized device account, submit a test to the Motorcheckup analysis portal.</p>
   <h2>Publisher and contact</h2>
   <p>The publisher responsible for this testing app is Emil Momchev. For questions about this policy or your data, contact <a href="mailto:emil@qo.ax">emil@qo.ax</a>.</p>
   <h2>Information handled on your device</h2>
-  <p>The app stores connection preferences, including the selected device or local network address, and information you enter in a local test draft. Images received from the iDiA hardware are displayed in the active app session. This version does not provide a permanent image archive or an image export feature.</p>
-  <p>The app does not upload your images, test drafts or connection preferences to the publisher or to an analysis service. It has no user-account registration, advertising, advertising identifier, third-party analytics or tracking integration.</p>
+  <p>The app stores connection preferences, including the selected device and its identifier or local network address. Saved tests contain the test-strip identifier, sample type, vehicle information you enter, oil application date and time, report language, an optional report email address, captured front/back/UV images and the status of any portal registration or submission.</p>
+  <p>Captured tests and images are saved in the app's local storage so you can reopen them after restarting. Device API usernames and passwords entered in Settings are used during the running session and are not saved by the app.</p>
+  <p>The app has no user-account registration, advertising, advertising identifier, third-party analytics or tracking SDK. It does not send local tests to the app publisher automatically.</p>
+  <h2>Optional analysis portal requests</h2>
+  <p>Checking a portal account sends its device API credentials to the selected official Motorcheckup portal over HTTPS. Registering a test sends the test-strip identifier, sample type, entered vehicle details, oil application time, report language and optional report email address. Choosing to send a captured test for analysis uploads the three images and associates them with that test.</p>
+  <p>These requests require your action and valid portal access. The production destination is portal.motorcheckup.com; testportal.motorcheckup.com is a separate supported testing destination. The portal receives normal network information such as your IP address. Its operator processes uploaded information to register and analyse the test and may deliver a report by email. The app does not automatically resubmit a test when the final receipt is uncertain.</p>
+  <p>Motorcheckup operates the analysis service separately from this app's publisher. See <a href="https://motorcheckup.com/datenschutzerklaerung/?lang=en">Motorcheckup's privacy information</a> and the terms of your portal access. This app does not control that service's retention period or delete records already submitted to it.</p>
   <h2>Bluetooth and local network access</h2>
   <p>Bluetooth and nearby-device permissions allow discovery of and communication with your iDiA hardware. On Android 11 and earlier, Android can require location permission for Bluetooth discovery. The app does not use this permission to determine, record or share your geographical location.</p>
   <p>You may also connect using the hardware's local network address. Communication with compatible hardware can use local HTTP without transport encryption. Use a trusted local network. Denying a permission may prevent the corresponding connection method from working.</p>
   <h2>Retention and deletion</h2>
-  <p>Local preferences and draft information remain on your device until replaced or removed. You can remove local app data using Android's app-storage controls or uninstall the app. Operating-system backup and restore settings may retain or restore a copy. Captured images held only in the active session are not a durable record.</p>
-  <p>There is no app account to delete and the publisher does not receive a server-side copy of your test drafts or images from this version. Avoid entering unnecessary personal information in a test draft.</p>
+  <p>Local preferences, saved tests and images remain on your device until removed. You can remove local app data using Android's app-storage controls or uninstall the app. Operating-system backup and restore settings may retain or restore a copy. Removing local data does not delete a test previously submitted to Motorcheckup.</p>
+  <p>There is no account-creation feature in this app. For requests about local app data, contact the publisher above. For access to or deletion of records held by the analysis portal, contact the portal operator using its published privacy contact. Avoid entering unnecessary personal information in a test.</p>
   <h2>Support, platform services and this page</h2>
   <p>If you contact support, we receive the information you choose to send and use it to respond. Do not send passwords or unnecessary personal information. Android and Google Play may process diagnostic or usage information under their own privacy policies and your settings. When you visit this policy page, its hosting and network providers process ordinary web requests; that is separate from the app's local hardware workflow.</p>
-  <h2>Audience and future versions</h2>
-  <p>This testing app is intended for adults working with compatible iDiA equipment. It is not designed for children. This version does not register tests with the analysis portal, provide oil assessments or produce maintenance recommendations. If a later version adds uploads, accounts or other data-handling features, this policy and the store declarations will be updated to describe that version.</p>
+  <h2>Earlier version 1.0 (6)</h2>
+  <p>The earlier build 6 has no analysis portal login, test registration or upload feature. It stores connection preferences and local draft details; captured images are held only in the active session. The portal-request section above applies to build 9, not build 6.</p>
+  <h2>Audience and updates</h2>
+  <p>This testing app is intended for adults working with compatible iDiA equipment. It is not designed for children. Assessments and reports are produced by the external analysis service; this app does not independently diagnose a vehicle. This policy and the store declarations will be updated when data-handling features change.</p>
 </main>
 </body>
 </html>
