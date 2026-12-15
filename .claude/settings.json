@@ -1,0 +1,19 @@
+{
+  "enabledPlugins": {
+    "asd-ste100@qoax": false,
+    "qoax-agent-skills@qoax": false,
+    "modern-web-guidance@qoax": false,
+    "modern-web-guidance@claude-plugins-official": false,
+    "modern-web-guidance@googlechrome": false
+  },
+  "skillOverrides": {
+    "babysit-pr": "user-invocable-only",
+    "council": "user-invocable-only",
+    "file-pr": "user-invocable-only",
+    "full-send": "user-invocable-only",
+    "full-stop": "user-invocable-only",
+    "modernize": "user-invocable-only",
+    "sol-loop": "user-invocable-only",
+    "takeover": "user-invocable-only"
+  }
+}

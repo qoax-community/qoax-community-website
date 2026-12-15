@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "dist/**",
     ".wrangler/**",
     "next-env.d.ts",
+    // Vendored agent skills (see skills-lock.json).
+    ".agents/**",
   ]),
 ]);
 
