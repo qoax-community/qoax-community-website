@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/2ly1h3xwj8bcn.css","style"]
+:HL["/_next/static/chunks/3dq4__v8fxjoh.css","style"]
+:HL["/_next/static/chunks/12-k3sn4jcu_p.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"fmi-esports-tournament-2027","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
+0:{"b":"Wsqa3FlSsdD7s3PPdEOuD","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
