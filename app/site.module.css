@@ -1341,7 +1341,7 @@ a.logoCard:hover .logoCaption { opacity: 1; }
   font-size: 16px;
 }
 
-.timelineList li::before { content: none; }
+.storySection .timelineList li::before { content: none; }
 .timelineList li:last-child { border-bottom: 1px solid var(--line); }
 .timelineList li strong { color: var(--green-800); font-weight: 700; font-variant-numeric: tabular-nums; }
 
