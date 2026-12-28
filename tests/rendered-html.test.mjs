@@ -398,7 +398,13 @@ test("exports only the requested non-profit project pages", async () => {
   assert.match(gameJam, /Faculty of Mathematics and Informatics/);
   assert.match(tournament, /Counter-Strike 2/);
   assert.match(tournament, /League of Legends/);
-  assert.match(tournament, /Mar 2027/);
+  assert.match(tournament, /<dt><span>When<\/span><\/dt><dd><strong>7 Mar 2027<\/strong>/);
+  assert.match(tournament, /<dt><span>Where<\/span><\/dt><dd><strong>Sofia<\/strong>/);
+  assert.match(tournament, /The place will be announced here\./);
+  const tournamentEvent = [...tournament.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(([, json]) => JSON.parse(json)).find((schema) => schema["@type"] === "Event");
+  assert.equal(tournamentEvent.startDate, "2027-03-07");
+  assert.equal(tournamentEvent.location.name, "Sofia");
   assert.match(gameJam, /Completed/);
   assert.match(gameJam, /Seven games were submitted/);
   assert.match(gameJam, /About the event/);
