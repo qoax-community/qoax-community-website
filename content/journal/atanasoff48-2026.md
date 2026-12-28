@@ -29,5 +29,5 @@ That split is how we prefer to work with schools: the students own the event and
 
 A second edition is planned for October to November 2027. It will be prepared with its own team, budget, and partner programme. Dates will be published on the [event record](/projects/atanasoff48/) once they are confirmed.
 
-Before that, the school hosts [Atanasoff Jam](/projects/john-atanasoff-game-jam-2026/), a game jam planned for January to February 2027.
+Before that, [chillj jam](/projects/john-atanasoff-game-jam-2026/), the TU game jam, is on 6-7 February 2027.
 

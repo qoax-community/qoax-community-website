@@ -26,7 +26,7 @@ Reviewed all 15 published `/projects/` pages on 2026-12-02, including the origin
 | InfoCareerCenter | The website screenshot lost its left and right edges. | Whole 2847:1524 screenshot. |
 | FMI tournament | Existing vector illustration belongs to the announced tournament; it is not an event photograph. | Preserved 4:3 artwork, with an explicit illustration description. |
 | Internship Programme 2026 | No verified photograph is attached to the record. | Text-led layout retained. |
-| Atanasoff Jam | No event-specific photograph is attached to the planned record. | Text-led layout retained. |
+| chillj jam | No event-specific photograph is attached to the planned record. | Text-led layout retained. |
 | Open day at John Atanasoff | No event-specific photograph is attached to the planned record. | Text-led layout retained. |
 | Telecommunications Hackathon | No event-specific photograph is attached; 320px testing also exposed overflowing facts and a long title. | Text-led layout, flexible fact columns and safe title wrapping. |
 
