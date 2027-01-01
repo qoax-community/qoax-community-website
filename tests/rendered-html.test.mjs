@@ -399,29 +399,30 @@ test("exports only the requested non-profit project pages", async () => {
   assert.match(tournament, /Counter-Strike 2/);
   assert.match(tournament, /League of Legends/);
   assert.match(tournament, /<dt><span>When<\/span><\/dt><dd><strong>7 Mar 2027<\/strong>/);
-  assert.match(tournament, /<dt><span>Where<\/span><\/dt><dd><strong>Sofia<\/strong>/);
-  assert.match(tournament, /The place of the finals and the details for teams will be published here\./);
-  assert.match(tournament, /SUGAMING, the gaming club of Sofia University, is organizing two student tournaments: one in Counter-Strike 2 and one in League of Legends\. /);
-  assert.match(tournament, /Powered by Qoax\./);
+  assert.match(tournament, /<dt><span>Where<\/span><\/dt><dd><strong>UNITe centre, 5G James Bourchier Blvd, Sofia<\/strong>/);
+  assert.match(tournament, /The student league of SUGAMING, the gaming club of Sofia University\. /);
+  assert.match(tournament, /<h3>Powered by Qoax<\/h3>/);
+  assert.match(tournament, /href="https:\/\/eleague\.sugaming\.club"/);
+  assert.match(tournament, /from 18 January, 12:00, to 14 February, 23:59/);
   assert.doesNotMatch(tournament, /working dates|Proposed schedule|Bring your team|Join as a school or partner/i);
   assert.match(tournament, /<dt><span>Organized by<\/span><\/dt><dd><strong>SUGAMING<\/strong>/);
   assert.doesNotMatch(tournament, /Faculty of Mathematics and Informatics|SUGAMING and FMI|fmi\.uni-sofia\.bg/);
   const tournamentEvent = [...tournament.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map(([, json]) => JSON.parse(json)).find((schema) => schema["@type"] === "Event");
   assert.equal(tournamentEvent.startDate, "2027-03-07");
-  assert.equal(tournamentEvent.location.name, "Sofia");
+  assert.equal(tournamentEvent.location.name, "UNITe centre, 5G James Bourchier Blvd, Sofia");
   assert.match(gameJam, /Completed/);
   assert.match(gameJam, /Seven games were submitted/);
   assert.match(gameJam, /About the event/);
   assert.match(gameJam, /In pictures/);
   assert.doesNotMatch(gameJam, /Dates to be announced|Bring your team|Join as a school or partner|role="timer"/);
-  assert.match(tournament, /Qoax × SUGAMING Gaming Tournament/);
-  assert.doesNotMatch(tournament, /Qoax × FMI Gaming Tournament/);
+  assert.match(tournament, /SUGAMING ELEAGUE Spring 2027/);
+  assert.doesNotMatch(tournament, /Gaming Tournament/);
   const events = await render("/events/");
   const pastEvents = events.match(/<section[^>]*aria-labelledby="past-title"[\s\S]*?<\/section>/)?.[0];
   assert.ok(pastEvents, "Past events section is rendered");
   assert.match(pastEvents, /SUGAMING Game Jam/);
-  assert.doesNotMatch(pastEvents, /Qoax × SUGAMING Gaming Tournament/);
+  assert.doesNotMatch(pastEvents, /SUGAMING ELEAGUE/);
   assert.doesNotMatch(events, /FMI Game Jam/);
   assert.doesNotMatch(await render("/"), /FMI Game Jam/);
 
