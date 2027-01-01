@@ -400,8 +400,10 @@ test("exports only the requested non-profit project pages", async () => {
   assert.match(tournament, /League of Legends/);
   assert.match(tournament, /<dt><span>When<\/span><\/dt><dd><strong>7 Mar 2027<\/strong>/);
   assert.match(tournament, /<dt><span>Where<\/span><\/dt><dd><strong>Sofia<\/strong>/);
-  assert.match(tournament, /The place will be announced here\./);
-  assert.match(tournament, /SUGAMING, the gaming club of Sofia University, is organizing two student tournaments: one in Counter-Strike 2 and one in League of Legends\. Powered by Qoax\. /);
+  assert.match(tournament, /The place of the finals and the details for teams will be published here\./);
+  assert.match(tournament, /SUGAMING, the gaming club of Sofia University, is organizing two student tournaments: one in Counter-Strike 2 and one in League of Legends\. /);
+  assert.match(tournament, /Powered by Qoax\./);
+  assert.doesNotMatch(tournament, /working dates|Proposed schedule|Bring your team|Join as a school or partner/i);
   assert.match(tournament, /<dt><span>Organized by<\/span><\/dt><dd><strong>SUGAMING<\/strong>/);
   assert.doesNotMatch(tournament, /Faculty of Mathematics and Informatics|SUGAMING and FMI|fmi\.uni-sofia\.bg/);
   const tournamentEvent = [...tournament.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -508,13 +510,13 @@ test("exports real playlist videos and local thumbnails without loading an embed
 });
 
 test("links upcoming events to the stream and never fakes a recording for past ones", async () => {
-  const upcoming = ["/projects/fmi-esports-tournament-2027/"];
+  const upcoming = ["/projects/telecommunications-hackathon-2027/"];
   for (const pathname of upcoming) {
     const html = await render(pathname);
     assert.match(html, /<a[^>]*href="https:\/\/www\.youtube\.com\/playlist\?list=PLNQyuRkW5vUw"[^>]*data-stream-link=""/, `${pathname} has a stream link`);
     assert.match(html, /<h3>Stream<\/h3>/, `${pathname} has a stream card`);
   }
-  for (const slug of ["john-atanasoff-game-jam-2026", "system-society-bulgaria"]) {
+  for (const slug of ["john-atanasoff-game-jam-2026", "fmi-esports-tournament-2027", "system-society-bulgaria"]) {
     const html = await render(`/projects/${slug}/`);
     assert.doesNotMatch(html, /data-stream-link|<h3>Stream<\/h3>|>Watch live on YouTube</, `${slug} has no stream action before a link is available`);
   }
