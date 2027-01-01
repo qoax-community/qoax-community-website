@@ -497,10 +497,11 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         image: "/events/fmi-tournament.svg",
         imageAspectRatio: "4 / 3",
         imageAlt: "Tournament bracket illustration for CS2 and League of Legends with SUGAMING",
+        partnerLabel: "Organized by",
         partner: "SUGAMING",
         location: "Sofia",
         facts: [["Games", "CS2 and LoL"], ["Online stage", "27 Feb to 4 Mar"], ["Finals", "7 Mar, live"]],
-        detail: "SUGAMING, the gaming club of Sofia University, is organizing two tournaments, in Counter-Strike 2 and League of Legends, powered by Qoax Community. The proposed schedule starts with an online stage: quarter-finals on 27 February 2027 for Counter-Strike 2 and on 28 February for League of Legends, then semi-finals from 1 to 4 March. Both finals are on Sunday, 7 March, live with an audience in Sofia. The place will be announced here.",
+        detail: "SUGAMING, the gaming club of Sofia University, is organizing two student tournaments: one in Counter-Strike 2 and one in League of Legends. Powered by Qoax. The proposed schedule starts with an online stage: quarter-finals on 27 February 2027 for Counter-Strike 2 and on 28 February for League of Legends, then semi-finals from 1 to 4 March. Both finals are on Sunday, 7 March, live with an audience in Sofia. The place will be announced here.",
         notice: "These are working dates. Registration, rules, and the final schedule will be published here.",
         story: [
           {
@@ -513,7 +514,6 @@ const achievementBranchDefinitions: AchievementBranch[] = [
             ],
           },
         ],
-        links: [["SUGAMING", "https://sugaming.club/"]],
       },
       {
         id: "telecommunications-hackathon-2027",
