@@ -13,7 +13,7 @@ type ProjectPageProps = { params: Promise<{ slug: string }> };
 // Prose is hyphenated automatically, which can split a web address such as spaceappschallenge.org
 // into a version a reader might copy with the hyphen. Keep addresses whole.
 function keepAddresses(text: string) {
-  return text.split(/(\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:org|com|ax|bg|net|io)\b)/i).map((part, index) =>
+  return text.split(/(\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:org|com|ax|bg|net|io|club)\b)/i).map((part, index) =>
     index % 2 ? <span className={styles.address} key={index}>{part}</span> : part,
   );
 }

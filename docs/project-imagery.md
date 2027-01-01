@@ -24,7 +24,7 @@ Reviewed all 15 published `/projects/` pages on 2026-12-02, including the origin
 | SUGAMING Game Jam | A wide, pre-cropped journal frame was cropped again, cutting off a host. | Existing full 1600×1067 frame; wide whiteboard gallery photograph keeps its format. |
 | Venus Labyrinth | A square photograph of the physical control board was cropped into a landscape rectangle. | Whole square photograph. |
 | InfoCareerCenter | The website screenshot lost its left and right edges. | Whole 2847:1524 screenshot. |
-| FMI tournament | Existing vector illustration belongs to the announced tournament; it is not an event photograph. | Preserved 4:3 artwork, with an explicit illustration description. |
+| SUGAMING ELEAGUE Spring 2027 | The first vector illustration did not show the name of the league. | English 16:9 banner from the league's brand kit, uncropped, with an explicit description. |
 | Internship Programme 2026 | No verified photograph is attached to the record. | Text-led layout retained. |
 | chillj jam | No event-specific photograph is attached to the planned record. | Text-led layout retained. |
 | Open day at John Atanasoff | No event-specific photograph is attached to the planned record. | Text-led layout retained. |
