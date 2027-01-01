@@ -485,7 +485,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         id: "fmi-esports-tournament-2027",
         title: "Qoax × SUGAMING Gaming Tournament",
         subtitle: "Counter-Strike 2 and League of Legends",
-        summary: "Two student tournaments with SUGAMING and FMI, Sofia University: an online stage from 27 February to 4 March 2027, then both finals live with an audience in Sofia on 7 March.",
+        summary: "Two student tournaments organized by SUGAMING, the gaming club of Sofia University: an online stage from 27 February to 4 March 2027, then both finals live with an audience in Sofia on 7 March.",
         year: "7 Mar 2027",
         startsAt: "2027-03-07T00:00:00+02:00",
         calendar: ["7", "Mar"],
@@ -497,10 +497,11 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         image: "/events/fmi-tournament.svg",
         imageAspectRatio: "4 / 3",
         imageAlt: "Tournament bracket illustration for CS2 and League of Legends with SUGAMING",
+        partnerLabel: "Organized by",
         partner: "SUGAMING",
         location: "Sofia",
         facts: [["Games", "CS2 and LoL"], ["Online stage", "27 Feb to 4 Mar"], ["Finals", "7 Mar, live"]],
-        detail: "Together with SUGAMING and the Faculty of Mathematics and Informatics, Qoax Community is organizing two tournaments, in Counter-Strike 2 and League of Legends. The proposed schedule starts with an online stage: quarter-finals on 27 February 2027 for Counter-Strike 2 and on 28 February for League of Legends, then semi-finals from 1 to 4 March. Both finals are on Sunday, 7 March, live with an audience in Sofia. The place will be announced here.",
+        detail: "SUGAMING, the gaming club of Sofia University, is organizing two student tournaments: one in Counter-Strike 2 and one in League of Legends. Powered by Qoax. The proposed schedule starts with an online stage: quarter-finals on 27 February 2027 for Counter-Strike 2 and on 28 February for League of Legends, then semi-finals from 1 to 4 March. Both finals are on Sunday, 7 March, live with an audience in Sofia. The place will be announced here.",
         notice: "These are working dates. Registration, rules, and the final schedule will be published here.",
         story: [
           {
@@ -513,7 +514,6 @@ const achievementBranchDefinitions: AchievementBranch[] = [
             ],
           },
         ],
-        links: [["Faculty of Mathematics and Informatics", "https://www.fmi.uni-sofia.bg/en"]],
       },
       {
         id: "telecommunications-hackathon-2027",
