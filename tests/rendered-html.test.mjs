@@ -7,6 +7,9 @@ async function render(pathname = "/") {
   return readFile(new URL(`../out/${relativePath}`, import.meta.url), "utf8");
 }
 
+// These pages only forward visitors from an old address to the new one.
+const movedPages = ["/projects/fmi-esports-tournament-2027/"];
+
 test("exports the Qoax Community home and index", async () => {
   const [home, index, about, events] = await Promise.all([
     render("/"),
@@ -385,7 +388,7 @@ test("exports only the requested non-profit project pages", async () => {
     "popov-school",
     "telecommunications-schools-bulgaria",
     "fmi-game-jam",
-    "fmi-esports-tournament-2027",
+    "sugaming-eleague-spring-2027",
   ];
 
   const pages = await Promise.all(projectSlugs.map((slug) => render(`/projects/${slug}/`)));
@@ -510,6 +513,15 @@ test("exports real playlist videos and local thumbnails without loading an embed
   }
 });
 
+test("sends visitors from the old league address to the new one", async () => {
+  const old = await render("/projects/fmi-esports-tournament-2027/");
+  assert.match(old, /<meta http-equiv="refresh" content="0; url=\.\.\/sugaming-eleague-spring-2027\/">/);
+  assert.match(old, /<link rel="canonical" href="https:\/\/qo\.ax\/projects\/sugaming-eleague-spring-2027\/">/);
+  const sitemap = await readFile(new URL("../out/sitemap.xml", import.meta.url), "utf8");
+  assert.match(sitemap, /\/projects\/sugaming-eleague-spring-2027\/</);
+  assert.doesNotMatch(sitemap, /fmi-esports-tournament-2027/);
+});
+
 test("links upcoming events to the stream and never fakes a recording for past ones", async () => {
   const upcoming = ["/projects/telecommunications-hackathon-2027/"];
   for (const pathname of upcoming) {
@@ -517,7 +529,7 @@ test("links upcoming events to the stream and never fakes a recording for past o
     assert.match(html, /<a[^>]*href="https:\/\/www\.youtube\.com\/playlist\?list=PLNQyuRkW5vUw"[^>]*data-stream-link=""/, `${pathname} has a stream link`);
     assert.match(html, /<h3>Stream<\/h3>/, `${pathname} has a stream card`);
   }
-  for (const slug of ["john-atanasoff-game-jam-2026", "fmi-esports-tournament-2027", "system-society-bulgaria"]) {
+  for (const slug of ["john-atanasoff-game-jam-2026", "sugaming-eleague-spring-2027", "system-society-bulgaria"]) {
     const html = await render(`/projects/${slug}/`);
     assert.doesNotMatch(html, /data-stream-link|<h3>Stream<\/h3>|>Watch live on YouTube</, `${slug} has no stream action before a link is available`);
   }
@@ -646,6 +658,7 @@ test("gives every exported page a unique, complete title that matches its link p
   const notFound = /\/(404(\/index)?|_not-found\/index)\.html$/;
   const seen = new Map();
   for (const url of pages) {
+    if (movedPages.some((path) => url.pathname.endsWith(`${path}index.html`))) continue;
     const html = await readFile(url, "utf8");
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
     const og = html.match(/<meta property="og:title" content="([^"]*)"/)?.[1];

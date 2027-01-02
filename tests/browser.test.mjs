@@ -8,6 +8,8 @@ import { chromium, firefox } from "playwright-core";
 import { checkPhotoViewer } from "./check-photo-viewer.mjs";
 
 const root = fileURLToPath(new URL("../out/", import.meta.url));
+// These pages only forward visitors from an old address to the new one.
+const movedPages = ["/projects/fmi-esports-tournament-2027/"];
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".json": "application/json" };
 
 // Serves the static export the same way GitHub Pages does: "/x/" resolves to "/x/index.html".
@@ -67,7 +69,7 @@ test("project imagery preserves whole logos and source compositions on desktop a
   t.after(() => browser.close());
   const { server, origin } = await serve();
   t.after(() => new Promise((resolve) => server.close(resolve)));
-  const routes = (await readdir(join(root, "projects"), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => `/projects/${entry.name}/`);
+  const routes = (await readdir(join(root, "projects"), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => `/projects/${entry.name}/`).filter((route) => !movedPages.includes(route));
   const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
   const publishedRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map(([, url]) => new URL(url).pathname)
@@ -879,6 +881,21 @@ test("the contact form prepares a correctly addressed draft and offers a phone c
   assert.ok(await trigger.evaluate((el) => document.activeElement === el), "closing restores focus to Contact us");
 });
 
+test("the old league address opens the new page", async (t) => {
+  const browser = await launch(t);
+  if (!browser) return;
+  const { server, origin } = await serve();
+  t.after(async () => {
+    await browser.close();
+    server.close();
+  });
+
+  const page = await browser.newPage();
+  await page.goto(`${origin}/projects/fmi-esports-tournament-2027/`);
+  await page.waitForURL(`${origin}/projects/sugaming-eleague-spring-2027/`);
+  assert.equal(await page.locator("h1").innerText(), "SUGAMING ELEAGUE Spring 2027");
+});
+
 test("every page fits a 390px phone without widening or scrolling sideways", async (t) => {
   const browser = await launch(t);
   if (!browser) return;
@@ -888,7 +905,7 @@ test("every page fits a 390px phone without widening or scrolling sideways", asy
     server.close();
   });
 
-  const routes = await pages();
+  const routes = (await pages()).filter((route) => !movedPages.includes(route));
   assert.ok(routes.includes("/projects/nasa-space-apps-2026/"), "the NASA page is among the checked pages");
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
