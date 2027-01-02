@@ -53,7 +53,7 @@ const timelineSource: (string | TimelineItem)[] = [
   "sofia-game-jam-2026",
   "john-atanasoff-game-jam-2026",
   "john-atanasoff-open-day-2027",
-  "fmi-esports-tournament-2027",
+  "sugaming-eleague-spring-2027",
   "telecommunications-hackathon-2027",
 ];
 

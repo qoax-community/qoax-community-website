@@ -482,7 +482,7 @@ const achievementBranchDefinitions: AchievementBranch[] = [
         detail: "The open day at SPGE John Atanasoff puts student projects in front of future students. Visitors can try games and prototypes made at the school, and join short activities and conversations with students, mentors, and parents.",
       },
       {
-        id: "fmi-esports-tournament-2027",
+        id: "sugaming-eleague-spring-2027",
         title: "SUGAMING ELEAGUE Spring 2027",
         subtitle: "Counter-Strike 2 and League of Legends",
         summary: "The student league of SUGAMING, the gaming club of Sofia University. Eight teams in Counter-Strike 2 and eight in League of Legends play online from 27 February to 4 March 2027. The finals are on Sunday, 7 March, in front of an audience at the UNITe centre in Sofia.",
